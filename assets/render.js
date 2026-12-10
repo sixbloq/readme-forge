@@ -769,9 +769,11 @@
       let y = 104;
       const x = 40 + columnIndex * 520;
       for (const item of column) {
-        const boxW = tw(item.label, 10) + 18;
+        const ls = 1.5;
+        const textW = tw(item.label, 10) + ls * Math.max(0, item.label.length - 1);
+        const boxW = textW + 16;
         parts.push(rect(t, x, y - 14, boxW, 20, { stroke: t.accent }));
-        parts.push(txt(t, x + 9, y + 1, item.label, { size: 10, weight: 700, fill: t.accent, ls: 1.5 }));
+        parts.push(txt(t, x + 8, y - 0.5, item.label, { size: 10, weight: 700, fill: t.accent, ls }));
         parts.push(txt(t, x, y + 27, item.value, { size: 13 }));
         y += 52;
       }
@@ -975,9 +977,10 @@
     const parts = [];
     let y = 100;
     for (const item of items) {
-      const boxW = tw(item.label, 10) + 18;
-      parts.push(rect(t, 40, y - 14, boxW, 20, { stroke: t.accent }));
-      parts.push(txt(t, 49, y + 1, item.label, { size: 10, weight: 700, fill: t.accent, ls: 1.5 }));
+      const ls = 1.5;
+      const textW = tw(item.label, 10) + ls * Math.max(0, item.label.length - 1);
+      parts.push(rect(t, 40, y - 14, textW + 16, 20, { stroke: t.accent }));
+      parts.push(txt(t, 48, y - 0.5, item.label, { size: 10, weight: 700, fill: t.accent, ls }));
       parts.push(txt(t, 160, y, item.value, { size: 14 }));
       parts.push(line(t, 40, y + 16, 1160, y + 16, 0.1));
       y += 38;
@@ -995,7 +998,7 @@
       const w = tw(label, 12) + 26;
       if (x + w > 1160) { x = 40; y += 36; }
       parts.push(rect(t, x, y - 20, w, 28, { stroke: t.ink, rx: t.radius || 0 }));
-      parts.push(txt(t, x + 13, y, label, { size: 12, weight: 700 }));
+      parts.push(txt(t, x + 13, y - 2, label, { size: 12, weight: 700 }));
       x += w + 8;
     }
     return frame(t, "05", "連絡", "CONTACT", parts.join(""), y + 20 - 56, p.handle);
