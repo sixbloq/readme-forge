@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>README FORGE ── README工房</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Crect x='6' y='6' width='52' height='52' fill='%23D8312A'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='36' fill='%23E9E4D8'%3E工%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="seal">工</span>
+      <div>
+        <h1>README FORGE</h1>
+        <p>README工房 ── generador de perfiles de GitHub</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="export-note" class="note"></span>
+      <button id="btn-export" class="btn primary" type="button">EXPORTAR .ZIP</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="editor">
+      <section class="block">
+        <h2><span class="marker"></span>IMPORTAR DE GITHUB</h2>
+        <div class="inline">
+          <input id="gh-user" placeholder="usuario, p. ej. sixbloq" spellcheck="false" />
+          <button id="gh-fetch" class="btn" type="button">JALAR</button>
+        </div>
+        <p class="hint">Lee repos públicos y lenguajes con la API de GitHub (sin token, límite de 60/h por IP).</p>
+      </section>
+
+      <section class="block">
+        <h2><span class="marker"></span>PERFIL</h2>
+        <label>Handle <input data-bind="handle" spellcheck="false" /></label>
+        <label>Nombre <input data-bind="name" /></label>
+        <label>Alias <input data-bind="alias" /></label>
+        <div class="row">
+          <label>Ciudad <input data-bind="location" /></label>
+          <label>Zona <input data-bind="tz" class="short" /></label>
+        </div>
+        <label>Rol <input data-bind="role" /></label>
+        <label>Enfoque <input data-bind="focus" /></label>
+        <label>Dato curioso <input data-bind="fact" /></label>
+        <label>Ahora <input data-bind="now" /></label>
+        <label>Encargos <input data-bind="askMe" /></label>
+      </section>
+
+      <section class="block">
+        <h2><span class="marker"></span>ESTILO</h2>
+        <div id="themes" class="themes"></div>
+      </section>
+
+      <section class="block">
+        <h2><span class="marker"></span>SECCIONES</h2>
+        <div id="widgets" class="widgets"></div>
+      </section>
+
+      <section class="block">
+        <h2><span class="marker"></span>STACK</h2>
+        <textarea id="input-stack" rows="6" spellcheck="false"></textarea>
+        <p class="hint">Una línea por grupo: <code>LENGUAJES: JavaScript, Python, ...</code></p>
+      </section>
+
+      <section class="block">
+        <h2><span class="marker"></span>SKILLS</h2>
+        <textarea id="input-skills" rows="6" spellcheck="false"></textarea>
+        <p class="hint">Una por línea: <code>Lua: 4</code> (nivel 1–5).</p>
+      </section>
+
+      <section class="block">
+        <h2><span class="marker"></span>ESTADÍSTICAS</h2>
+        <div class="row">
+          <label>Repos <input id="stat-repos" type="number" min="0" /></label>
+          <label>Stars <input id="stat-stars" type="number" min="0" /></label>
+          <label>Años <input id="stat-years" type="number" min="1" /></label>
+        </div>
+        <textarea id="input-langs" rows="5" spellcheck="false"></textarea>
+        <p class="hint">Una por línea: <code>PYTHON: 72.1</code> (porcentaje).</p>
+      </section>
+
+      <section class="block">
+        <h2><span class="marker"></span>ENLACES</h2>
+        <textarea id="input-links" rows="6" spellcheck="false"></textarea>
+        <p class="hint">Uno por línea: <code>GITHUB: github.com/sixbloq</code></p>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="cards" type="button">LÁMINAS</button>
+        <button class="tab" data-tab="md" type="button">MARKDOWN</button>
+        <button class="tab" data-tab="files" type="button">ARCHIVOS</button>
+      </div>
+      <div id="pane-cards" class="pane cards"></div>
+      <pre id="pane-md" class="pane hidden"></pre>
+      <div id="pane-files" class="pane files hidden"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>6_BLOQ ── README FORGE v0.1</span>
+    <span>日本ブルータリズム · ターミナル · スイス · 設計図</span>
+  </footer>
+
+  <script src="assets/render.js"></script>
+  <script src="assets/zip.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
