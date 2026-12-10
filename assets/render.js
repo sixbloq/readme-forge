@@ -234,7 +234,10 @@
     { id: "stack", no: "02", jp: "技術", en: "STACK", alt: "Tecnologías" },
     { id: "skills", no: "03", jp: "技能", en: "SKILLS", alt: "Habilidades" },
     { id: "stats", no: "04", jp: "統計", en: "STATS", alt: "Estadísticas" },
-    { id: "contact", no: "05", jp: "連絡", en: "CONTACT", alt: "Contacto" },
+    { id: "projects", no: "05", jp: "作品", en: "PROJECTS", alt: "Proyectos" },
+    { id: "experience", no: "06", jp: "経歴", en: "EXPERIENCE", alt: "Experiencia" },
+    { id: "certs", no: "07", jp: "認定", en: "CERTS", alt: "Certificaciones" },
+    { id: "contact", no: "08", jp: "連絡", en: "CONTACT", alt: "Contacto" },
   ];
 
   // ── utilidades ────────────────────────────────────────────────
@@ -546,6 +549,7 @@
   }
 
   function frame(t, num, jp, en, body, height, handle) {
+    const sectionNo = t.num || num;
     const h = Math.round(56 + height + 6);
     const grid = [];
     for (let x = 0; x <= 1200; x += 40) grid.push(`<line x1="${x}" y1="0" x2="${x}" y2="${h}"/>`);
@@ -575,7 +579,7 @@
   ${construction}
   ${vertical}
   ${body}
-  ${header(t, num, jp, en, handle)}
+  ${header(t, sectionNo, jp, en, handle)}
   ${bottomRule(t, h)}
 </svg>
 `;
@@ -765,9 +769,10 @@
     if (!items.length) return null;
     const columns = [items.slice(0, 4), items.slice(4)];
     const parts = [];
+    const avatarW = p.avatar ? 120 : 0;
     columns.forEach((column, columnIndex) => {
       let y = 104;
-      const x = 40 + columnIndex * 520;
+      const x = 40 + avatarW + columnIndex * (avatarW ? 470 : 520);
       for (const item of column) {
         const ls = 1.5;
         const textW = tw(item.label, 10) + ls * Math.max(0, item.label.length - 1);
@@ -778,6 +783,10 @@
         y += 52;
       }
     });
+    if (p.avatar) {
+      parts.push(avatar(t, p, 100, 180, 54));
+      parts.push(txt(t, 100, 262, "@" + p.handle, { size: 11, anchor: "middle", opacity: 0.6 }));
+    }
     let inner;
     if (t.wax) {
       inner = `<circle cx="1088" cy="218" r="38" fill="${t.accent}"/>` +
@@ -985,6 +994,7 @@
       parts.push(line(t, 40, y + 16, 1160, y + 16, 0.1));
       y += 38;
     }
+    parts.push(avatar(t, p, 1088, 150, 54));
     return frame(t, "05", "連絡", "CONTACT", parts.join(""), y - 56 + 4, p.handle);
   }
 
@@ -992,19 +1002,87 @@
     const items = (p.links || []).filter((item) => item && item.value);
     if (!items.length) return null;
     const parts = [];
+    const maxX = p.avatar ? 980 : 1160;
     let x = 40, y = 100;
     for (const item of items) {
       const label = `${item.label}  ${item.value}`;
       const w = tw(label, 12) + 26;
-      if (x + w > 1160) { x = 40; y += 36; }
+      if (x + w > maxX) { x = 40; y += 36; }
       parts.push(rect(t, x, y - 20, w, 28, { stroke: t.ink, rx: t.radius || 0 }));
       parts.push(txt(t, x + 13, y - 2, label, { size: 12, weight: 700 }));
       x += w + 8;
     }
+    parts.push(avatar(t, p, 1088, 150, 54));
     return frame(t, "05", "連絡", "CONTACT", parts.join(""), y + 20 - 56, p.handle);
   }
 
-  const RENDERERS = { about, stack, skills, stats, contact };
+  function projects(p, t) {
+    const items = p.projects || [];
+    if (!items.length) return null;
+    const parts = [];
+    let y = 100;
+    items.forEach((item, index) => {
+      parts.push(txt(t, 40, y, String(index + 1).padStart(2, "0"), { size: 11, opacity: 0.45 }));
+      parts.push(txt(t, 74, y, item.name || "─", { size: 15, weight: 800 }));
+      if (item.tech) {
+        parts.push(txt(t, 1160, y, item.tech, {
+          size: 10, weight: 700, fill: t.accent, anchor: "end", ls: 1,
+        }));
+      }
+      if (item.desc) parts.push(txt(t, 74, y + 20, item.desc, { size: 12, opacity: 0.75 }));
+      parts.push(`<line x1="40" y1="${y + 32}" x2="1160" y2="${y + 32}" stroke="${t.ink}" stroke-width="1" opacity="0.1"/>`);
+      y += 58;
+    });
+    return frame(t, "05", "作品", "PROJECTS", parts.join(""), y - 56 + 6, p.handle);
+  }
+
+  function experience(p, t) {
+    const items = p.experience || [];
+    if (!items.length) return null;
+    const parts = [];
+    let y = 100;
+    parts.push(`<line x1="48" y1="${y - 10}" x2="48" y2="${y + (items.length - 1) * 62}" stroke="${t.ink}" stroke-width="1" opacity="0.2"/>`);
+    items.forEach((item) => {
+      parts.push(`<circle cx="48" cy="${y - 4}" r="5" fill="${t.accent}"/>`);
+      parts.push(txt(t, 74, y, item.role || "─", { size: 15, weight: 800 }));
+      if (item.period) {
+        parts.push(txt(t, 1160, y, item.period, {
+          size: 10, weight: 700, anchor: "end", opacity: 0.6, ls: 1,
+        }));
+      }
+      if (item.place) parts.push(txt(t, 74, y + 20, item.place, { size: 12, weight: 700, fill: t.accent }));
+      if (item.desc) parts.push(txt(t, 74, y + 38, item.desc, { size: 12, opacity: 0.7 }));
+      y += 62;
+    });
+    return frame(t, "06", "経歴", "EXPERIENCE", parts.join(""), y - 56 + 4, p.handle);
+  }
+
+  function certs(p, t) {
+    const items = p.certs || [];
+    if (!items.length) return null;
+    const parts = [];
+    items.forEach((item, index) => {
+      const x = 40 + (index % 2) * 560;
+      const y = 100 + Math.floor(index / 2) * 56;
+      parts.push(rect(t, x, y - 16, 9, 9, { fill: t.accent, stroke: "none" }));
+      parts.push(txt(t, x + 20, y, item.name || "─", { size: 13, weight: 700 }));
+      const meta = [item.issuer, item.year].filter(Boolean).join(" ── ");
+      if (meta) parts.push(txt(t, x + 20, y + 18, meta, { size: 11, opacity: 0.6 }));
+    });
+    const rows = Math.ceil(items.length / 2);
+    return frame(t, "07", "認定", "CERTS", parts.join(""), 100 + rows * 56 - 56 + 4, p.handle);
+  }
+
+  function avatar(t, p, cx, cy, r) {
+    if (!p.avatar) return "";
+    const id = `${t.uid}-avatar`;
+    return `<defs><clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath></defs>` +
+      `<image href="${esc(p.avatar)}" x="${cx - r}" y="${cy - r}" width="${r * 2}" height="${r * 2}" ` +
+      `preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>` +
+      `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${t.ink}" stroke-width="${t.border}"/>`;
+  }
+
+  const RENDERERS = { about, stack, skills, stats, projects, experience, certs, contact };
 
   let renderSeq = 0;
 
@@ -1014,7 +1092,12 @@
 
   function renderWidget(id, profile, theme) {
     const base = typeof theme === "string" ? THEMES[theme] : theme;
-    const t = { ...(base || THEMES["brutalist-jp"]), uid: "rf" + (++renderSeq) };
+    const widget = WIDGETS.find((item) => item.id === id);
+    const t = {
+      ...(base || THEMES["brutalist-jp"]),
+      uid: "rf" + (++renderSeq),
+      num: widget ? widget.no : "01",
+    };
     const renderer = RENDERERS[id];
     return renderer ? renderer(profile, t) : null;
   }
@@ -1023,16 +1106,14 @@
   function buildReadme(profile, themeId, enabled) {
     const files = [];
     const blocks = [];
-    let num = 0;
     for (const widget of WIDGETS) {
       if (!enabled[widget.id]) continue;
       const svg = renderWidget(widget.id, profile, themeId);
       if (!svg) continue;
-      num += 1;
       const file = `${widget.id}.svg`;
       files.push({ name: `assets/${file}`, text: svg });
       blocks.push(
-        `## ▌${String(num).padStart(2, "0")} ── ${widget.jp} / ${widget.en.toUpperCase()}\n\n` +
+        `## ▌${widget.no} ── ${widget.jp} / ${widget.en.toUpperCase()}\n\n` +
         `<div align="center">\n  <img src="./assets/${file}" alt="${widget.alt} de ${esc(profile.handle)}" width="100%"/>\n</div>`
       );
     }
