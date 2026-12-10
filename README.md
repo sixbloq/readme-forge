@@ -48,6 +48,7 @@ Cada widget se genera para el tema activo con un único motor SVG
 | Id | Nombre | Paleta |
 | --- | --- | --- |
 | `brutalist-jp` | 日本ブルータリズム | papel, tinta, bermellón |
+| `brutalist-ru` | ロシア構成主義 | crema, negro y rojo constructivista |
 | `terminal` | ターミナル | verde fósforo sobre negro |
 | `swiss` | スイス | blanco y negro con acento rojo |
 | `blueprint` | 設計図 | azul de plano sobre azul marino |
@@ -55,6 +56,30 @@ Cada widget se genera para el tema activo con un único motor SVG
 | `risograph` | 孔版印刷 | crema, tinta verde y rojo riso |
 | `dos` | DOS | blanco y amarillo sobre azul de terminal |
 | `kawaii` | かわいい | rosa pastel y malva suave |
+| `cybercore` | サイバーコア | cian y magenta sobre negro |
+| `frutiger-aero` | フルーティガー・エアロ | azul cielo, blanco y lima |
+| `laincore` | レインコア | malva apagado y gris CRT |
+| `dreamcore` | ドリームコア | lavanda y rosa soñador |
+| `lgbt` | レインボー | rosa con franja arcoíris |
+| `furry` | ファーリー | naranja cálido y crema |
+| `witchcore` | ウィッチコア | pergamino, marrón y oro |
+| `internetcore` | インターネットコア | gris web, azul enlace y verde |
+
+Cada tema no solo cambia la paleta: también la composición. Las variantes del
+motor son `header` (`bar` · `tab` · `window` · `plain`), `chip` (`outline` ·
+`solid` · `underline`), `gauge` (`blocks` · `bar` · `ascii` · `dots`), `seal`
+(`square` · `circle`) y `radius`.
+
+## Personalización
+
+En la sección ESTILO de la app, el panel **PERSONALIZAR COLORES** permite:
+
+- Editar los 7 colores del tema: papel, tinta, acento, fondo y texto de
+  cabecera, fondo y texto del sello.
+- Cambiar la estructura: cabecera, chips, medidor, sello y radio.
+- Partir del tema seleccionado: al tocar cualquier control se crea el tema
+  `カスタム` con esa base.
+- El tema personalizado se guarda en `localStorage` y sobrevive a recargas.
 
 ## Notas
 
