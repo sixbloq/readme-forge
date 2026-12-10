@@ -10,6 +10,7 @@
     "brutalist-jp": {
       id: "brutalist-jp",
       motif: "sun",
+      aboutStyle: "rows", stackStyle: "chips", statsStyle: "grid", contactStyle: "columns",
       name: "日本ブルータリズム",
       sub: "JAPANESE BRUTALISM",
       paper: "#E9E4D8", ink: "#141414", accent: "#D8312A",
@@ -21,6 +22,7 @@
     terminal: {
       id: "terminal",
       motif: "scanlines",
+      aboutStyle: "terminal", stackStyle: "inline", statsStyle: "hero", contactStyle: "list",
       name: "ターミナル",
       sub: "TERMINAL",
       paper: "#08120A", ink: "#7DFF9A", accent: "#00FF66",
@@ -32,6 +34,7 @@
     swiss: {
       id: "swiss",
       motif: "swiss",
+      aboutStyle: "rows", stackStyle: "columns", statsStyle: "columns", contactStyle: "columns",
       name: "スイス",
       sub: "SWISS",
       paper: "#FFFFFF", ink: "#111111", accent: "#D7263D",
@@ -43,6 +46,7 @@
     blueprint: {
       id: "blueprint",
       motif: "blueprint",
+      aboutStyle: "rows", stackStyle: "chips", statsStyle: "grid", contactStyle: "chips",
       name: "設計図",
       sub: "BLUEPRINT",
       paper: "#0E1B2E", ink: "#D8E6FF", accent: "#4DA3FF",
@@ -54,6 +58,7 @@
     vaporwave: {
       id: "vaporwave",
       motif: "vapor",
+      aboutStyle: "poster", stackStyle: "chips", statsStyle: "hero", contactStyle: "columns",
       name: "蒸気波",
       sub: "VAPORWAVE",
       paper: "#1A0B2E", ink: "#FF9BD2", accent: "#00F0FF",
@@ -65,6 +70,7 @@
     risograph: {
       id: "risograph",
       motif: "halftone",
+      aboutStyle: "rows", stackStyle: "inline", statsStyle: "grid", contactStyle: "chips",
       name: "孔版印刷",
       sub: "RISO",
       paper: "#F3E9D2", ink: "#17221B", accent: "#FF4B3E",
@@ -76,6 +82,7 @@
     dos: {
       id: "dos",
       motif: "bevel",
+      aboutStyle: "terminal", stackStyle: "inline", statsStyle: "columns", contactStyle: "list",
       name: "DOS",
       sub: "RETRO",
       paper: "#0000AA", ink: "#FFFFFF", accent: "#FFFF55",
@@ -87,6 +94,7 @@
     kawaii: {
       id: "kawaii",
       motif: "hearts",
+      aboutStyle: "poster", stackStyle: "chips", statsStyle: "hero", contactStyle: "chips",
       name: "かわいい",
       sub: "KAWAII",
       paper: "#FFF1F5", ink: "#3A2E39", accent: "#FF7BAC",
@@ -98,6 +106,7 @@
     cybercore: {
       id: "cybercore",
       motif: "cyber",
+      aboutStyle: "terminal", stackStyle: "columns", statsStyle: "hero", contactStyle: "list",
       name: "サイバーコア",
       sub: "CYBERCORE",
       paper: "#06070D", ink: "#E8F3FF", accent: "#00E5FF",
@@ -109,6 +118,7 @@
     "frutiger-aero": {
       id: "frutiger-aero",
       motif: "aero",
+      aboutStyle: "rows", stackStyle: "chips", statsStyle: "columns", contactStyle: "columns",
       name: "フルーティガー・エアロ",
       sub: "FRUTIGER AERO",
       paper: "#E9F7FF", ink: "#0B4F6C", accent: "#7ED957",
@@ -120,6 +130,7 @@
     "brutalist-ru": {
       id: "brutalist-ru",
       motif: "constructivist",
+      aboutStyle: "poster", stackStyle: "columns", statsStyle: "columns", contactStyle: "list",
       name: "ロシア・ブルータリズム",
       sub: "RUSSIAN BRUTALISM",
       paper: "#F0E6D2", ink: "#1A1A1A", accent: "#C8102E",
@@ -131,6 +142,7 @@
     laincore: {
       id: "laincore",
       motif: "wire",
+      aboutStyle: "terminal", stackStyle: "inline", statsStyle: "grid", contactStyle: "list",
       name: "レインコア",
       sub: "LAINCORE",
       paper: "#141118", ink: "#B9B3C9", accent: "#7C6BA8",
@@ -142,6 +154,7 @@
     dreamcore: {
       id: "dreamcore",
       motif: "dream",
+      aboutStyle: "poster", stackStyle: "chips", statsStyle: "hero", contactStyle: "chips",
       name: "ドリームコア",
       sub: "DREAMCORE",
       paper: "#F6ECFF", ink: "#6B5B8E", accent: "#FF9ECF",
@@ -153,6 +166,7 @@
     lgbt: {
       id: "lgbt",
       motif: "rainbow",
+      aboutStyle: "rows", stackStyle: "columns", statsStyle: "columns", contactStyle: "columns",
       name: "レインボー",
       sub: "LGBT",
       paper: "#FFF7FA", ink: "#1F1F28", accent: "#B5179E",
@@ -165,6 +179,7 @@
     furry: {
       id: "furry",
       motif: "paws",
+      aboutStyle: "poster", stackStyle: "chips", statsStyle: "grid", contactStyle: "list",
       name: "ファーリー",
       sub: "FURRY",
       paper: "#FFF1E0", ink: "#3B2A20", accent: "#E07A3F",
@@ -176,6 +191,7 @@
     witchcore: {
       id: "witchcore",
       motif: "magic",
+      aboutStyle: "rows", stackStyle: "columns", statsStyle: "hero", contactStyle: "columns",
       name: "ウィッチコア",
       sub: "WITCHCORE",
       paper: "#F2E8CF", ink: "#2A1B12", accent: "#7A1F2B",
@@ -188,6 +204,7 @@
     internetcore: {
       id: "internetcore",
       motif: "web",
+      aboutStyle: "terminal", stackStyle: "inline", statsStyle: "columns", contactStyle: "list",
       name: "インターネットコア",
       sub: "INTERNETCORE",
       paper: "#D4D0C8", ink: "#000080", accent: "#008000",
@@ -486,7 +503,7 @@
   }
 
   // ── widgets ──────────────────────────────────────────────────
-  function about(p, t) {
+  function aboutRows(p, t) {
     const rows = [
       ["NAME", p.name, "名前"],
       ["ALIAS", p.alias, "別名"],
@@ -544,7 +561,7 @@
     return { svg: parts.join(""), y: y + 36 };
   }
 
-  function stack(p, t) {
+  function stackChips(p, t) {
     const groups = Object.entries(p.stack || {}).filter(([, items]) => items && items.length);
     if (!groups.length) return null;
     const parts = [];
@@ -609,7 +626,7 @@
     return frame(t, "03", "技能", "SKILLS", parts.join(""), y + 16 - 56, p.handle);
   }
 
-  function stats(p, t) {
+  function statsGrid(p, t) {
     const s = p.stats || {};
     const langs = (s.languages || []).slice(0, 5);
     if (!s.repos && !s.stars && !langs.length) return null;
@@ -643,7 +660,7 @@
     return frame(t, "04", "統計", "STATS", parts.join(""), 288, p.handle);
   }
 
-  function contact(p, t) {
+  function contactColumns(p, t) {
     const items = (p.links || []).filter((item) => item && item.value);
     if (!items.length) return null;
     const columns = [items.slice(0, 4), items.slice(4)];
@@ -665,6 +682,213 @@
     const glyph = txt(t, 1088, 236, t.glyph || "六", { size: 48, weight: 900, fill: t.accentText, anchor: "middle", jp: true });
     parts.push(t.tilt ? `<g transform="rotate(-4 1088 218)">${seal}${glyph}</g>` : seal + glyph);
     return frame(t, "05", "連絡", "CONTACT", parts.join(""), 300, p.handle);
+  }
+
+  // ── variantes de maquetación ────────────────────────────────
+  function about(p, t) {
+    if (t.aboutStyle === "poster") return aboutPoster(p, t);
+    if (t.aboutStyle === "terminal") return aboutTerminal(p, t);
+    return aboutRows(p, t);
+  }
+
+  function aboutPoster(p, t) {
+    const parts = [];
+    let y = 104;
+    parts.push(txt(t, 40, y, p.name || p.handle, { size: 36, weight: 800, ls: -1 }));
+    y += 30;
+    if (p.alias) { parts.push(txt(t, 40, y, p.alias, { size: 14, opacity: 0.7 })); y += 24; }
+    if (p.role) { parts.push(txt(t, 40, y, p.role, { size: 13 })); y += 30; }
+    for (const [tag, value] of [["NOW", p.now], ["ASK", p.askMe]]) {
+      if (!value) continue;
+      parts.push(txt(t, 40, y, tag, { size: 10, weight: 800, fill: t.accent, ls: 2 }));
+      parts.push(txt(t, 84, y, value, { size: 12 }));
+      y += 24;
+    }
+    parts.push(line(t, 720, 88, 720, Math.max(y, 300), 0.15));
+    let yr = 104;
+    for (const [key, value] of [["BASE", `${p.location} ── ${p.tz}`], ["FOCUS", p.focus], ["FACT", p.fact]]) {
+      if (!value) continue;
+      parts.push(txt(t, 760, yr, key, { size: 10, weight: 700, ls: 2, opacity: 0.6 }));
+      parts.push(txt(t, 760, yr + 18, value, { size: 13 }));
+      yr += 46;
+    }
+    const bottom = Math.max(y, yr);
+    return frame(t, "01", "自己紹介", "ABOUT", parts.join(""), bottom - 56 + 8, p.handle);
+  }
+
+  function aboutTerminal(p, t) {
+    const parts = [];
+    let y = 96;
+    parts.push(txt(t, 40, y, "$ whoami", { size: 13, weight: 700, fill: t.accent }));
+    y += 28;
+    for (const [key, value] of [
+      ["name", p.name], ["alias", p.alias], ["base", `${p.location} ── ${p.tz}`],
+      ["role", p.role], ["focus", p.focus], ["fact", p.fact],
+    ]) {
+      if (!value) continue;
+      parts.push(txt(t, 40, y, "> " + key.padEnd(6), { size: 12, opacity: 0.6 }));
+      parts.push(txt(t, 150, y, value, { size: 13 }));
+      y += 24;
+    }
+    y += 10;
+    for (const [cmd, value] of [["$ cat now.txt", p.now], ["$ cat ask.txt", p.askMe]]) {
+      if (!value) continue;
+      parts.push(txt(t, 40, y, cmd, { size: 12, weight: 700, fill: t.accent }));
+      parts.push(txt(t, 200, y, value, { size: 12 }));
+      y += 24;
+    }
+    parts.push(`<rect x="40" y="${y - 12}" width="9" height="15" fill="${t.accent}"/>`);
+    y += 6;
+    return frame(t, "01", "自己紹介", "ABOUT", parts.join(""), y - 56 + 8, p.handle);
+  }
+
+  function stack(p, t) {
+    if (t.stackStyle === "columns") return stackColumns(p, t);
+    if (t.stackStyle === "inline") return stackInline(p, t);
+    return stackChips(p, t);
+  }
+
+  function stackColumns(p, t) {
+    const groups = Object.entries(p.stack || {}).filter(([, items]) => items && items.length);
+    if (!groups.length) return null;
+    const cols = Math.min(groups.length, 5);
+    const colW = 1120 / cols;
+    const parts = [];
+    let bottom = 96;
+    groups.forEach(([name, items], index) => {
+      const col = index % cols;
+      const row = Math.floor(index / cols);
+      const x = 40 + col * colW;
+      const y = 100 + row * 200;
+      parts.push(rect(t, x, y - 22, 9, 9, { fill: t.accent, stroke: "none" }));
+      parts.push(txt(t, x + 20, y - 12, name, { size: 12, weight: 800, ls: 1.5 }));
+      items.forEach((item, i) => {
+        parts.push(txt(t, x, y + 16 + i * 22, "· " + item, { size: 12 }));
+      });
+      bottom = Math.max(bottom, y + 16 + items.length * 22);
+    });
+    return frame(t, "02", "技術", "STACK", parts.join(""), bottom - 56 + 10, p.handle);
+  }
+
+  function stackInline(p, t) {
+    const groups = Object.entries(p.stack || {}).filter(([, items]) => items && items.length);
+    if (!groups.length) return null;
+    const parts = [];
+    let y = 96;
+    for (const [name, items] of groups) {
+      parts.push(txt(t, 40, y, name, { size: 11, weight: 800, fill: t.accent, ls: 2 }));
+      parts.push(txt(t, 40 + tw(name, 11) + 18, y, items.join(" · "), { size: 13 }));
+      y += 36;
+    }
+    return frame(t, "02", "技術", "STACK", parts.join(""), y - 56 + 6, p.handle);
+  }
+
+  function stats(p, t) {
+    if (t.statsStyle === "hero") return statsHero(p, t);
+    if (t.statsStyle === "columns") return statsColumns(p, t);
+    return statsGrid(p, t);
+  }
+
+  function statsHero(p, t) {
+    const s = p.stats || {};
+    const langs = (s.languages || []).slice(0, 5);
+    if (!s.repos && !s.stars && !langs.length) return null;
+    const parts = [];
+    const top = langs[0] || ["─", 0];
+    parts.push(txt(t, 40, 130, `${top[1]}%`, { size: 92, weight: 800, fill: t.accent, ls: -4 }));
+    parts.push(txt(t, 46, 162, top[0], { size: 18, weight: 700, ls: 2 }));
+    const y = 210;
+    [["REPOS", s.repos], ["STARS", s.stars], ["YEARS", s.years]].forEach(([key, value], i) => {
+      parts.push(txt(t, 40 + i * 190, y, key, { size: 10, weight: 700, ls: 2, opacity: 0.6 }));
+      parts.push(txt(t, 40 + i * 190, y + 38, String(value || 0), { size: 36, weight: 800 }));
+    });
+    let bottom = 266;
+    if (langs.length) {
+      let x = 40;
+      langs.forEach(([, pct], i) => {
+        const w = 1120 * pct / 100;
+        parts.push(rect(t, x, 276, w, 18, { fill: i === 0 ? t.accent : t.ink, stroke: t.ink, sw: 1 }));
+        x += w;
+      });
+      const ly = 326;
+      langs.forEach(([name, pct], i) => {
+        const x = 40 + (i % 3) * 380;
+        const yy = ly + Math.floor(i / 3) * 22;
+        parts.push(rect(t, x, yy - 9, 8, 8, { fill: i === 0 ? t.accent : t.ink, stroke: "none" }));
+        parts.push(txt(t, x + 16, yy, name, { size: 11, weight: 700 }));
+        parts.push(txt(t, x + 210, yy, `${pct}%`, { size: 11, opacity: 0.6 }));
+      });
+      bottom = ly + Math.ceil(langs.length / 3) * 22 + 6;
+    }
+    return frame(t, "04", "統計", "STATS", parts.join(""), bottom - 56, p.handle);
+  }
+
+  function statsColumns(p, t) {
+    const s = p.stats || {};
+    const langs = (s.languages || []).slice(0, 5);
+    if (!s.repos && !s.stars && !langs.length) return null;
+    const parts = [];
+    const metrics = [["REPOS", s.repos], ["STARS", s.stars], ["YEARS", s.years],
+      ["TOP LANG", langs.length ? langs[0][0] : "─"]];
+    metrics.forEach(([key, value], i) => {
+      const x = 40 + i * 290;
+      parts.push(txt(t, x, 104, key, { size: 10, weight: 700, ls: 2, opacity: 0.6 }));
+      parts.push(txt(t, x, 146, String(value || 0), { size: 38, weight: 800 }));
+      if (i) parts.push(line(t, x - 26, 84, x - 26, 160, 0.15));
+    });
+    let y = 210;
+    if (langs.length) {
+      parts.push(txt(t, 40, y, "言語 / LANGUAGES", { size: 11, weight: 800, ls: 2 }));
+      y += 26;
+      langs.forEach(([name, pct], i) => {
+        parts.push(txt(t, 40, y, name, { size: 12, weight: 700 }));
+        parts.push(rect(t, 220, y - 11, 800, 14, { stroke: t.ink }));
+        parts.push(rect(t, 220, y - 11, 800 * pct / 100, 14, {
+          fill: i === 0 ? t.accent : t.ink, stroke: "none",
+        }));
+        parts.push(txt(t, 1040, y, `${pct}%`, { size: 11, opacity: 0.6 }));
+        y += 34;
+      });
+    }
+    return frame(t, "04", "統計", "STATS", parts.join(""), y - 56 + 4, p.handle);
+  }
+
+  function contact(p, t) {
+    if (t.contactStyle === "list") return contactList(p, t);
+    if (t.contactStyle === "chips") return contactChips(p, t);
+    return contactColumns(p, t);
+  }
+
+  function contactList(p, t) {
+    const items = (p.links || []).filter((item) => item && item.value);
+    if (!items.length) return null;
+    const parts = [];
+    let y = 100;
+    for (const item of items) {
+      const boxW = tw(item.label, 10) + 18;
+      parts.push(rect(t, 40, y - 14, boxW, 20, { stroke: t.accent }));
+      parts.push(txt(t, 49, y + 1, item.label, { size: 10, weight: 700, fill: t.accent, ls: 1.5 }));
+      parts.push(txt(t, 160, y, item.value, { size: 14 }));
+      parts.push(line(t, 40, y + 16, 1160, y + 16, 0.1));
+      y += 38;
+    }
+    return frame(t, "05", "連絡", "CONTACT", parts.join(""), y - 56 + 4, p.handle);
+  }
+
+  function contactChips(p, t) {
+    const items = (p.links || []).filter((item) => item && item.value);
+    if (!items.length) return null;
+    const parts = [];
+    let x = 40, y = 100;
+    for (const item of items) {
+      const label = `${item.label}  ${item.value}`;
+      const w = tw(label, 12) + 26;
+      if (x + w > 1160) { x = 40; y += 36; }
+      parts.push(rect(t, x, y - 20, w, 28, { stroke: t.ink, rx: t.radius || 0 }));
+      parts.push(txt(t, x + 13, y, label, { size: 12, weight: 700 }));
+      x += w + 8;
+    }
+    return frame(t, "05", "連絡", "CONTACT", parts.join(""), y + 20 - 56, p.handle);
   }
 
   const RENDERERS = { about, stack, skills, stats, contact };
