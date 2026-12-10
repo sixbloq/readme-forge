@@ -10,6 +10,7 @@
     "brutalist-jp": {
       id: "brutalist-jp",
       motif: "sun",
+      vertical: "日本ブルータリズム",
       aboutStyle: "rows", stackStyle: "chips", statsStyle: "grid", contactStyle: "columns",
       name: "日本ブルータリズム",
       sub: "JAPANESE BRUTALISM",
@@ -22,6 +23,7 @@
     terminal: {
       id: "terminal",
       motif: "scanlines",
+      prompt: "$ ",
       aboutStyle: "terminal", stackStyle: "inline", statsStyle: "hero", contactStyle: "list",
       name: "ターミナル",
       sub: "TERMINAL",
@@ -46,6 +48,7 @@
     blueprint: {
       id: "blueprint",
       motif: "blueprint",
+      titleBlock: true,
       aboutStyle: "rows", stackStyle: "chips", statsStyle: "grid", contactStyle: "chips",
       name: "設計図",
       sub: "BLUEPRINT",
@@ -58,6 +61,7 @@
     vaporwave: {
       id: "vaporwave",
       motif: "vapor",
+      gradientAccent: ["#FF71CE", "#00F0FF"],
       aboutStyle: "poster", stackStyle: "chips", statsStyle: "hero", contactStyle: "columns",
       name: "蒸気波",
       sub: "VAPORWAVE",
@@ -70,6 +74,7 @@
     risograph: {
       id: "risograph",
       motif: "halftone",
+      glitch: true,
       aboutStyle: "rows", stackStyle: "inline", statsStyle: "grid", contactStyle: "chips",
       name: "孔版印刷",
       sub: "RISO",
@@ -82,6 +87,7 @@
     dos: {
       id: "dos",
       motif: "bevel",
+      prompt: "C:\\> ",
       aboutStyle: "terminal", stackStyle: "inline", statsStyle: "columns", contactStyle: "list",
       name: "DOS",
       sub: "RETRO",
@@ -94,6 +100,7 @@
     kawaii: {
       id: "kawaii",
       motif: "hearts",
+      face: true,
       aboutStyle: "poster", stackStyle: "chips", statsStyle: "hero", contactStyle: "chips",
       name: "かわいい",
       sub: "KAWAII",
@@ -106,6 +113,7 @@
     cybercore: {
       id: "cybercore",
       motif: "cyber",
+      chamfer: true, glitch: true,
       aboutStyle: "terminal", stackStyle: "columns", statsStyle: "hero", contactStyle: "list",
       name: "サイバーコア",
       sub: "CYBERCORE",
@@ -118,6 +126,7 @@
     "frutiger-aero": {
       id: "frutiger-aero",
       motif: "aero",
+      gradientAccent: ["#8EF0B0", "#00A8E8"],
       aboutStyle: "rows", stackStyle: "chips", statsStyle: "columns", contactStyle: "columns",
       name: "フルーティガー・エアロ",
       sub: "FRUTIGER AERO",
@@ -166,6 +175,7 @@
     lgbt: {
       id: "lgbt",
       motif: "rainbow",
+      pride: true,
       aboutStyle: "rows", stackStyle: "columns", statsStyle: "columns", contactStyle: "columns",
       name: "レインボー",
       sub: "LGBT",
@@ -179,6 +189,7 @@
     furry: {
       id: "furry",
       motif: "paws",
+      paw: true,
       aboutStyle: "poster", stackStyle: "chips", statsStyle: "grid", contactStyle: "list",
       name: "ファーリー",
       sub: "FURRY",
@@ -191,6 +202,7 @@
     witchcore: {
       id: "witchcore",
       motif: "magic",
+      wax: true,
       aboutStyle: "rows", stackStyle: "columns", statsStyle: "hero", contactStyle: "columns",
       name: "ウィッチコア",
       sub: "WITCHCORE",
@@ -204,6 +216,7 @@
     internetcore: {
       id: "internetcore",
       motif: "web",
+      construction: true,
       aboutStyle: "terminal", stackStyle: "inline", statsStyle: "columns", contactStyle: "list",
       name: "インターネットコア",
       sub: "INTERNETCORE",
@@ -252,6 +265,12 @@
 
   function rect(t, x, y, w, h, o) {
     o = o || {};
+    if (o.chamfer) {
+      const c = Math.min(o.chamfer, w / 2, h / 2);
+      const x2 = x + w, y2 = y + h;
+      return `<path d="M ${x + c} ${y} H ${x2 - c} L ${x2} ${y + c} V ${y2 - c} L ${x2 - c} ${y2} H ${x + c} L ${x} ${y2 - c} V ${y + c} Z" ` +
+        `fill="${o.fill || "none"}" stroke="${o.stroke || "none"}" stroke-width="${o.sw || t.border}"/>`;
+    }
     const rx = o.rx ? ` rx="${o.rx}"` : "";
     return `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}"${rx} ` +
       `fill="${o.fill || "none"}" stroke="${o.stroke || "none"}" stroke-width="${o.sw || t.border}"/>`;
@@ -273,21 +292,53 @@
 
   function header(t, num, jp, en, handle) {
     const style = t.header || "bar";
-    const handleText = "@" + handle + " ── PROFILE";
+    const pre = t.prompt || "";
+
+    function title(x, y, size, fill) {
+      const offset = pre ? tw(pre, size) : 0;
+      const parts = [];
+      if (pre) parts.push(txt(t, x, y, pre, { size, weight: 700, fill: t.accent }));
+      if (t.glitch) {
+        parts.push(txt(t, x + offset + 2, y + 1, jp, {
+          size, weight: 700, jp: true, fill: t.sealBg, opacity: 0.55,
+        }));
+      }
+      parts.push(txt(t, x + offset, y, jp, { size, weight: 700, jp: true, fill }));
+      parts.push(txt(t, x + offset + tw(jp, size) + 12, y, "/ " + en, {
+        size: size * 0.74, weight: 700, fill, ls: 3, opacity: 0.85,
+      }));
+      return parts.join("");
+    }
+
+    function meta(x, y, fill, opacity) {
+      const label = "@" + handle + " ── PROFILE";
+      if (!t.titleBlock) {
+        const badgeX = x - tw(label, 12) - 20;
+        const badge = t.face
+          ? sealFace(badgeX, y - 4, 8, fill)
+          : t.paw ? sealPaw(badgeX, y - 4, 11, fill) : "";
+        return badge + txt(t, x, y, label, { size: 12, fill, anchor: "end", ls: 2, opacity });
+      }
+      return `<rect x="${x - 216}" y="10" width="216" height="36" fill="none" stroke="${fill}" stroke-width="1" opacity="0.6"/>` +
+        `<line x1="${x - 216}" y1="28" x2="${x}" y2="28" stroke="${fill}" stroke-width="1" opacity="0.4"/>` +
+        txt(t, x - 208, 24, "DWG 6_BLOQ", { size: 9, fill, ls: 1 }) +
+        txt(t, x, 24, num, { size: 9, fill, anchor: "end", ls: 1 }) +
+        txt(t, x - 208, 41, "SCALE 1:1", { size: 8, fill, opacity: 0.7 }) +
+        txt(t, x, 41, "REV 2026", { size: 8, fill, anchor: "end", opacity: 0.7 });
+    }
+
     if (style === "plain") {
       return txt(t, 40, 48, num, { size: 44, weight: 900, fill: t.accent }) +
-        txt(t, 128, 38, jp, { size: 22, weight: 700, jp: true }) +
-        txt(t, 128 + tw(jp, 22) + 12, 38, "/ " + en, { size: 14, weight: 700, ls: 3, opacity: 0.7 }) +
-        txt(t, 1176, 38, handleText, { size: 12, anchor: "end", ls: 2, opacity: 0.55 }) +
+        title(128, 38, 22, t.ink) +
+        meta(1176, 38, t.ink, 0.55) +
         `<line x1="0" y1="56" x2="1200" y2="56" stroke="${t.ink}" stroke-width="${Math.max(2, t.border)}"/>`;
     }
     if (style === "tab") {
-      const titleW = tw(jp, 19) + tw(en, 14) + 110;
+      const titleW = (pre ? tw(pre, 19) : 0) + tw(jp, 19) + tw(en, 14) + 110;
       return sealBg(t, num) +
         `<rect x="56" y="0" width="${titleW}" height="56" fill="${t.headerBg}"/>` +
-        txt(t, 72, 36, jp, { size: 19, weight: 700, fill: t.headerFg, jp: true }) +
-        txt(t, 72 + tw(jp, 19) + 12, 36, "/ " + en, { size: 14, weight: 700, fill: t.headerFg, ls: 3, opacity: 0.85 }) +
-        txt(t, 1176, 35, handleText, { size: 12, fill: t.ink, anchor: "end", ls: 2, opacity: 0.55 }) +
+        title(72, 36, 19, t.headerFg) +
+        meta(1176, 35, t.ink, 0.55) +
         `<line x1="0" y1="56" x2="1200" y2="56" stroke="${t.ink}" stroke-width="${Math.max(2, t.border)}"/>`;
     }
     if (style === "window") {
@@ -296,16 +347,13 @@
         `<circle cx="50" cy="28" r="7" fill="${t.headerFg}" opacity="0.5"/>` +
         `<circle cx="74" cy="28" r="7" fill="${t.headerFg}" opacity="0.22"/>` +
         txt(t, 106, 36, num, { size: 14, weight: 900, fill: t.headerFg, opacity: 0.6 }) +
-        txt(t, 138, 36, jp, { size: 19, weight: 700, fill: t.headerFg, jp: true }) +
-        txt(t, 138 + tw(jp, 19) + 12, 36, "/ " + en, { size: 14, weight: 700, fill: t.headerFg, ls: 3, opacity: 0.85 }) +
-        txt(t, 1176, 35, handleText, { size: 12, fill: t.headerFg, anchor: "end", ls: 2, opacity: 0.6 });
+        title(138, 36, 19, t.headerFg) +
+        meta(1176, 35, t.headerFg, 0.6);
     }
-    const titleX = 78;
     return `<rect x="0" y="0" width="1200" height="56" fill="${t.headerBg}"/>` +
       sealBg(t, num) +
-      txt(t, titleX, 36, jp, { size: 19, weight: 700, fill: t.headerFg, jp: true }) +
-      txt(t, titleX + tw(jp, 19) + 12, 36, "/ " + en, { size: 14, weight: 700, fill: t.headerFg, ls: 3, opacity: 0.85 }) +
-      txt(t, 1176, 35, handleText, { size: 12, fill: t.headerFg, anchor: "end", ls: 2, opacity: 0.7 });
+      title(78, 36, 19, t.headerFg) +
+      meta(1176, 35, t.headerFg, 0.7);
   }
 
   function starPath(x, y, s) {
@@ -326,6 +374,17 @@
       `<circle cx="${x - s * 0.2}" cy="${y - s * 0.5}" r="${s * 0.2}"/>` +
       `<circle cx="${x + s * 0.2}" cy="${y - s * 0.5}" r="${s * 0.2}"/>` +
       `<circle cx="${x + s * 0.55}" cy="${y - s * 0.25}" r="${s * 0.2}"/>`;
+  }
+
+  function sealPaw(cx, cy, s, color) {
+    return `<g fill="${color}">${pawPath(cx, cy, s)}</g>`;
+  }
+
+  function sealFace(cx, cy, r, color) {
+    return `<circle cx="${cx - r * 0.45}" cy="${cy - r * 0.2}" r="${r * 0.16}" fill="${color}"/>` +
+      `<circle cx="${cx + r * 0.45}" cy="${cy - r * 0.2}" r="${r * 0.16}" fill="${color}"/>` +
+      `<path d="M ${cx - r * 0.45} ${cy + r * 0.35} Q ${cx} ${cy + r * 0.8} ${cx + r * 0.45} ${cy + r * 0.35}" ` +
+      `fill="none" stroke="${color}" stroke-width="${Math.max(2, r * 0.14)}" stroke-linecap="round"/>`;
   }
 
   // ── motivos de fondo por estética ────────────────────────────
@@ -491,10 +550,30 @@
     const grid = [];
     for (let x = 0; x <= 1200; x += 40) grid.push(`<line x1="${x}" y1="0" x2="${x}" y2="${h}"/>`);
     for (let y = 0; y <= h; y += 40) grid.push(`<line x1="0" y1="${y}" x2="1200" y2="${y}"/>`);
+    const defs = t.gradientAccent
+      ? `<defs><linearGradient id="${t.uid}-grad" x1="0" y1="0" x2="1" y2="1">` +
+        `<stop offset="0" stop-color="${t.gradientAccent[0]}"/>` +
+        `<stop offset="1" stop-color="${t.gradientAccent[1]}"/>` +
+        `</linearGradient></defs>`
+      : "";
+    const construction = t.construction
+      ? Array.from({ length: 30 }, (_, i) =>
+        `<rect x="${i * 40}" y="56" width="20" height="8" fill="${t.accent}"/>` +
+        `<rect x="${i * 40 + 20}" y="56" width="20" height="8" fill="${t.ink}"/>`).join("")
+      : "";
+    const vertical = t.vertical
+      ? Array.from(t.vertical).map((ch, i) =>
+        (92 + i * 17 < h - 14)
+          ? txt(t, 16, 92 + i * 17, ch, { size: 13, jp: true, opacity: 0.35 })
+          : "").join("")
+      : "";
     return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${h}" viewBox="0 0 1200 ${h}" role="img" aria-label="6_BLOQ ─ ${esc(en)}">
+  ${defs}
   <rect width="1200" height="${h}" fill="${t.paper}"/>
   <g stroke="${t.ink}" stroke-width="1" opacity="${t.grid}">${grid.join("")}</g>
   ${motif(t, h)}
+  ${construction}
+  ${vertical}
   ${body}
   ${header(t, num, jp, en, handle)}
   ${bottomRule(t, h)}
@@ -547,9 +626,10 @@
       } else {
         const solid = style === "solid";
         parts.push(rect(t, x, y - 20, w, 28, {
-          fill: solid ? (accent ? t.accent : t.ink) : "none",
+          fill: solid ? (accent ? accentPaint(t) : t.ink) : "none",
           stroke: t.ink,
           rx: t.radius || 0,
+          chamfer: t.chamfer ? 7 : 0,
         }));
         parts.push(txt(t, x + 13, y, item, {
           size: 12, weight: 700, ls: 0.5,
@@ -580,28 +660,48 @@
   function gauge(t, y, level) {
     const style = t.gauge || "blocks";
     const parts = [];
+    const segFill = (seg) => {
+      if (seg >= level) return "none";
+      if (t.pride && t.stripe) return t.stripe[seg % t.stripe.length];
+      return level >= 4 ? t.accent : t.ink;
+    };
     if (style === "bar") {
       parts.push(rect(t, 400, y - 8, 236, 14, { stroke: t.ink }));
-      parts.push(rect(t, 400, y - 8, 236 * level / 5, 14, {
-        fill: level >= 4 ? t.accent : t.ink, stroke: "none",
-      }));
+      if (t.pride && t.stripe) {
+        for (let seg = 0; seg < level; seg++) {
+          parts.push(rect(t, 400 + seg * 236 / 5, y - 8, 236 / 5, 14, {
+            fill: segFill(seg), stroke: "none",
+          }));
+        }
+      } else {
+        parts.push(rect(t, 400, y - 8, 236 * level / 5, 14, {
+          fill: level >= 4 ? t.accent : t.ink, stroke: "none",
+        }));
+      }
     } else if (style === "ascii") {
-      parts.push(txt(t, 400, y + 2, "█".repeat(level), {
-        size: 17, weight: 700, fill: level >= 4 ? t.accent : t.ink,
-      }));
+      if (t.pride && t.stripe) {
+        for (let seg = 0; seg < level; seg++) {
+          parts.push(txt(t, 400 + seg * tw("█", 17), y + 2, "█", {
+            size: 17, weight: 700, fill: segFill(seg),
+          }));
+        }
+      } else {
+        parts.push(txt(t, 400, y + 2, "█".repeat(level), {
+          size: 17, weight: 700, fill: level >= 4 ? t.accent : t.ink,
+        }));
+      }
       parts.push(txt(t, 400 + tw("█", 17) * level, y + 2, "░".repeat(5 - level), {
         size: 17, weight: 700, fill: t.ink, opacity: 0.22,
       }));
     } else if (style === "dots") {
       for (let seg = 0; seg < 5; seg++) {
         parts.push(`<circle cx="${414 + seg * 44}" cy="${y - 5}" r="9" ` +
-          `fill="${seg < level ? (level >= 4 ? t.accent : t.ink) : "none"}" ` +
-          `stroke="${t.ink}" stroke-width="${t.border}"/>`);
+          `fill="${segFill(seg)}" stroke="${t.ink}" stroke-width="${t.border}"/>`);
       }
     } else {
       for (let seg = 0; seg < 5; seg++) {
         parts.push(rect(t, 400 + seg * 50, y - 13, 44, 16, {
-          fill: seg < level ? (level >= 4 ? t.accent : t.ink) : "none",
+          fill: segFill(seg),
           stroke: t.ink,
           rx: t.radius || 0,
         }));
@@ -676,11 +776,21 @@
         y += 52;
       }
     });
-    const seal = (t.seal || "square") === "circle"
-      ? `<circle cx="1088" cy="218" r="38" fill="${t.accent}"/>`
-      : rect(t, 1050, 180, 76, 76, { fill: t.accent, stroke: "none" });
-    const glyph = txt(t, 1088, 236, t.glyph || "六", { size: 48, weight: 900, fill: t.accentText, anchor: "middle", jp: true });
-    parts.push(t.tilt ? `<g transform="rotate(-4 1088 218)">${seal}${glyph}</g>` : seal + glyph);
+    let inner;
+    if (t.wax) {
+      inner = `<circle cx="1088" cy="218" r="38" fill="${t.accent}"/>` +
+        `<path d="${starPath(1088, 218, 20)}" fill="${t.sealBg}"/>`;
+    } else {
+      const shape = (t.seal || "square") === "circle"
+        ? `<circle cx="1088" cy="218" r="38" fill="${t.accent}"/>`
+        : rect(t, 1050, 180, 76, 76, { fill: t.accent, stroke: "none" });
+      let glyph;
+      if (t.face) glyph = sealFace(1088, 222, 18, t.accentText);
+      else if (t.paw) glyph = sealPaw(1088, 218, 26, t.accentText);
+      else glyph = txt(t, 1088, 236, t.glyph || "六", { size: 48, weight: 900, fill: t.accentText, anchor: "middle", jp: true });
+      inner = shape + glyph;
+    }
+    parts.push(t.tilt ? `<g transform="rotate(-4 1088 218)">${inner}</g>` : inner);
     return frame(t, "05", "連絡", "CONTACT", parts.join(""), 300, p.handle);
   }
 
@@ -893,10 +1003,17 @@
 
   const RENDERERS = { about, stack, skills, stats, contact };
 
+  let renderSeq = 0;
+
+  function accentPaint(t) {
+    return t.gradientAccent ? `url(#${t.uid}-grad)` : t.accent;
+  }
+
   function renderWidget(id, profile, theme) {
-    const t = typeof theme === "string" ? THEMES[theme] : theme;
+    const base = typeof theme === "string" ? THEMES[theme] : theme;
+    const t = { ...(base || THEMES["brutalist-jp"]), uid: "rf" + (++renderSeq) };
     const renderer = RENDERERS[id];
-    return renderer ? renderer(profile, t || THEMES["brutalist-jp"]) : null;
+    return renderer ? renderer(profile, t) : null;
   }
 
   // ── markdown ────────────────────────────────────────────────
