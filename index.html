@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>README FORGE ── README工房</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Crect x='6' y='6' width='52' height='52' fill='%23D8312A'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='36' fill='%23E9E4D8'%3E工%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="assets/styles.css?v=7" />
+  <link rel="stylesheet" href="assets/styles.css?v=8" />
 </head>
 <body>
   <header class="topbar">
@@ -36,6 +36,13 @@
       <section class="block">
         <h2><span class="marker"></span>PERFIL</h2>
         <label>Handle <input data-bind="handle" spellcheck="false" /></label>
+        <label>Foto de perfil
+          <input id="avatar-input" type="file" accept="image/png,image/jpeg,image/webp" />
+        </label>
+        <div class="avatar-row">
+          <div id="avatar-preview" class="avatar-preview">sin foto</div>
+          <button id="avatar-clear" class="btn" type="button">QUITAR</button>
+        </div>
         <label>Nombre <input data-bind="name" /></label>
         <label>Alias <input data-bind="alias" /></label>
         <div class="row">
@@ -153,6 +160,24 @@
       </section>
 
       <section class="block">
+        <h2><span class="marker"></span>PROYECTOS</h2>
+        <textarea id="input-projects" rows="4" spellcheck="false"></textarea>
+        <p class="hint">Una línea por proyecto: <code>nombre | descripción | tecnología</code></p>
+      </section>
+
+      <section class="block">
+        <h2><span class="marker"></span>EXPERIENCIA</h2>
+        <textarea id="input-experience" rows="4" spellcheck="false"></textarea>
+        <p class="hint">Una línea: <code>rol | lugar | periodo | descripción</code></p>
+      </section>
+
+      <section class="block">
+        <h2><span class="marker"></span>CERTIFICACIONES</h2>
+        <textarea id="input-certs" rows="4" spellcheck="false"></textarea>
+        <p class="hint">Una línea: <code>nombre | emisor | año</code></p>
+      </section>
+
+      <section class="block">
         <h2><span class="marker"></span>ENLACES</h2>
         <textarea id="input-links" rows="6" spellcheck="false"></textarea>
         <p class="hint">Uno por línea: <code>GITHUB: github.com/sixbloq</code></p>
@@ -176,8 +201,8 @@
     <span>17 temas ── colores y estructura personalizables</span>
   </footer>
 
-  <script src="assets/render.js?v=7"></script>
-  <script src="assets/zip.js?v=7"></script>
-  <script src="assets/app.js?v=7"></script>
+  <script src="assets/render.js?v=8"></script>
+  <script src="assets/zip.js?v=8"></script>
+  <script src="assets/app.js?v=8"></script>
 </body>
 </html>

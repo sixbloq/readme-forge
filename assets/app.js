@@ -7,6 +7,7 @@
   // ── datos de arranque ────────────────────────────────────────
   const DEFAULT_PROFILE = {
     handle: "sixbloq",
+    avatar: "",
     name: "Ignacio Adonis Saavedra Guerra",
     alias: "sixbloq ── 6_bloq",
     location: "Santiago, Chile",
@@ -40,6 +41,18 @@
       years: 4,
       languages: [["PYTHON", 72.1], ["RUST", 14.2], ["TYPESCRIPT", 12.4], ["SHELL", 0.6], ["OTROS", 0.6]],
     },
+    projects: [
+      { name: "readme-forge", desc: "Generador de READMEs con widgets SVG y temas.", tech: "JS · SVG" },
+      { name: "vaultforge", desc: "Gestor de contraseñas cifrado con Argon2id y AES-256-GCM.", tech: "Rust" },
+      { name: "ssh-honeypot", desc: "Honeypot SSH con shell falsa y logs JSONL.", tech: "Python" },
+    ],
+    experience: [
+      { role: "Desarrollador de software", place: "Freelance", period: "2022 ── ahora", desc: "Backend, FiveM y herramientas de seguridad." },
+    ],
+    certs: [
+      { name: "Pre-Security", issuer: "TryHackMe", year: "2025" },
+      { name: "Introduction to Cybersecurity", issuer: "Cisco", year: "2025" },
+    ],
     links: [
       { label: "GITHUB", value: "github.com/sixbloq" },
       { label: "MAIL", value: "ignacio.saavedra@sixbloq.dev" },
@@ -54,7 +67,7 @@
   const state = {
     profile: JSON.parse(JSON.stringify(DEFAULT_PROFILE)),
     theme: "brutalist-jp",
-    enabled: { about: true, stack: true, skills: true, stats: true, contact: true },
+    enabled: { about: true, stack: true, skills: true, stats: true, projects: true, experience: true, certs: true, contact: true },
     custom: null,
   };
 
@@ -115,6 +128,36 @@
     return langs.map(([name, pct]) => `${name}: ${pct}`).join("\n");
   }
 
+  function parseProjects(text) {
+    return text.split("\n").map((line) => {
+      const [name, desc, tech] = line.split("|").map((s) => s.trim());
+      return name ? { name, desc: desc || "", tech: tech || "" } : null;
+    }).filter(Boolean);
+  }
+  function formatProjects(items) {
+    return items.map((i) => [i.name, i.desc, i.tech].join(" | ")).join("\n");
+  }
+
+  function parseExperience(text) {
+    return text.split("\n").map((line) => {
+      const [role, place, period, desc] = line.split("|").map((s) => s.trim());
+      return role ? { role, place: place || "", period: period || "", desc: desc || "" } : null;
+    }).filter(Boolean);
+  }
+  function formatExperience(items) {
+    return items.map((i) => [i.role, i.place, i.period, i.desc].join(" | ")).join("\n");
+  }
+
+  function parseCerts(text) {
+    return text.split("\n").map((line) => {
+      const [name, issuer, year] = line.split("|").map((s) => s.trim());
+      return name ? { name, issuer: issuer || "", year: year || "" } : null;
+    }).filter(Boolean);
+  }
+  function formatCerts(items) {
+    return items.map((i) => [i.name, i.issuer, i.year].join(" | ")).join("\n");
+  }
+
   // ── formulario ───────────────────────────────────────────────
   function syncForm() {
     $$("[data-bind]").forEach((el) => { el.value = state.profile[el.dataset.bind] ?? ""; });
@@ -122,9 +165,54 @@
     $("#input-skills").value = formatSkills(state.profile.skills);
     $("#input-links").value = formatLinks(state.profile.links);
     $("#input-langs").value = formatLangs(state.profile.stats.languages);
+    $("#input-projects").value = formatProjects(state.profile.projects || []);
+    $("#input-experience").value = formatExperience(state.profile.experience || []);
+    $("#input-certs").value = formatCerts(state.profile.certs || []);
     $("#stat-repos").value = state.profile.stats.repos;
     $("#stat-stars").value = state.profile.stats.stars;
     $("#stat-years").value = state.profile.stats.years;
+    syncAvatar();
+  }
+
+  function syncAvatar() {
+    const box = $("#avatar-preview");
+    if (!box) return;
+    box.innerHTML = "";
+    if (!state.profile.avatar) { box.textContent = "sin foto"; return; }
+    const img = document.createElement("img");
+    img.src = state.profile.avatar;
+    img.alt = "Foto de perfil";
+    box.appendChild(img);
+  }
+
+  function cropToSquare(img, size) {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    const w = img.naturalWidth || img.width;
+    const h = img.naturalHeight || img.height;
+    const side = Math.min(w, h);
+    ctx.drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, size, size);
+    return canvas.toDataURL("image/png");
+  }
+
+  function imageToDataUrl(src, size) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => resolve(cropToSquare(img, size));
+      img.onerror = reject;
+      img.src = src;
+    });
+  }
+
+  function resizeImage(file, size) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => imageToDataUrl(reader.result, size).then(resolve, reject);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
   }
 
   function bindForm() {
@@ -136,6 +224,34 @@
     $("#input-links").addEventListener("input", (e) => { state.profile.links = parseLinks(e.target.value); schedule(); });
     $("#input-langs").addEventListener("input", (e) => {
       state.profile.stats.languages = parseLangs(e.target.value);
+      schedule();
+    });
+    $("#input-projects").addEventListener("input", (e) => {
+      state.profile.projects = parseProjects(e.target.value);
+      schedule();
+    });
+    $("#input-experience").addEventListener("input", (e) => {
+      state.profile.experience = parseExperience(e.target.value);
+      schedule();
+    });
+    $("#input-certs").addEventListener("input", (e) => {
+      state.profile.certs = parseCerts(e.target.value);
+      schedule();
+    });
+    $("#avatar-input").addEventListener("change", async (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        state.profile.avatar = await resizeImage(file, 160);
+        syncAvatar();
+        schedule();
+      } catch (error) {
+        console.error("avatar:", error);
+      }
+    });
+    $("#avatar-clear").addEventListener("click", () => {
+      state.profile.avatar = "";
+      syncAvatar();
       schedule();
     });
     for (const [id, key] of [["#stat-repos", "repos"], ["#stat-stars", "stars"], ["#stat-years", "years"]]) {
@@ -375,6 +491,13 @@
       state.profile.handle = user.login;
       state.profile.name = user.name || state.profile.name;
       state.profile.location = user.location || state.profile.location;
+      if (user.avatar_url) {
+        try {
+          state.profile.avatar = await imageToDataUrl(user.avatar_url, 160);
+        } catch (error) {
+          /* el avatar se puede subir a mano */
+        }
+      }
       state.profile.stats = {
         repos: user.public_repos || repos.length,
         stars,
