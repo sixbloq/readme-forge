@@ -68,7 +68,10 @@ Cada widget se genera para el tema activo con un único motor SVG
 Cada tema no solo cambia la paleta: también la composición. Las variantes del
 motor son `header` (`bar` · `tab` · `window` · `plain`), `chip` (`outline` ·
 `solid` · `underline`), `gauge` (`blocks` · `bar` · `ascii` · `dots`), `seal`
-(`square` · `circle`) y `radius`.
+(`square` · `circle`), `radius` y la maquetación de cada widget: `aboutStyle`
+(`rows` · `poster` · `terminal`), `stackStyle` (`chips` · `columns` · `inline`),
+`statsStyle` (`grid` · `hero` · `columns`) y `contactStyle` (`columns` · `list` ·
+`chips`).
 
 Además, cada tema dibuja un motivo de fondo propio: sol japonés, constructivismo
 ruso, scanlines de CRT, retícula suiza, plano técnico, sol con rejilla
@@ -82,7 +85,8 @@ En la sección ESTILO de la app, el panel **PERSONALIZAR COLORES** permite:
 
 - Editar los 7 colores del tema: papel, tinta, acento, fondo y texto de
   cabecera, fondo y texto del sello.
-- Cambiar la estructura: cabecera, chips, medidor, sello y radio.
+- Cambiar la estructura: cabecera, chips, medidor, sello, radio y la
+  maquetación de sobre mí, stack, stats y contacto.
 - Partir del tema seleccionado: al tocar cualquier control se crea el tema
   `カスタム` con esa base.
 - El tema personalizado se guarda en `localStorage` y sobrevive a recargas.
