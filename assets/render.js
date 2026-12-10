@@ -43,6 +43,42 @@
       sealBg: "#0E1B2E", sealFg: "#4DA3FF",
       accentText: "#0E1B2E", grid: 0.1, border: 2, mono: MONO, jp: JP,
     },
+    vaporwave: {
+      id: "vaporwave",
+      name: "蒸気波",
+      sub: "VAPORWAVE",
+      paper: "#1A0B2E", ink: "#FF9BD2", accent: "#00F0FF",
+      headerBg: "#FF71CE", headerFg: "#1A0B2E",
+      sealBg: "#00F0FF", sealFg: "#1A0B2E",
+      accentText: "#1A0B2E", grid: 0.12, border: 2, mono: MONO, jp: JP,
+    },
+    risograph: {
+      id: "risograph",
+      name: "孔版印刷",
+      sub: "RISO",
+      paper: "#F3E9D2", ink: "#17221B", accent: "#FF4B3E",
+      headerBg: "#17221B", headerFg: "#F3E9D2",
+      sealBg: "#FF4B3E", sealFg: "#F3E9D2",
+      accentText: "#F3E9D2", grid: 0.06, border: 2, mono: MONO, jp: JP,
+    },
+    dos: {
+      id: "dos",
+      name: "DOS",
+      sub: "RETRO",
+      paper: "#0000AA", ink: "#FFFFFF", accent: "#FFFF55",
+      headerBg: "#FFFFFF", headerFg: "#0000AA",
+      sealBg: "#FFFF55", sealFg: "#0000AA",
+      accentText: "#0000AA", grid: 0.1, border: 2, mono: MONO, jp: JP,
+    },
+    kawaii: {
+      id: "kawaii",
+      name: "かわいい",
+      sub: "KAWAII",
+      paper: "#FFF1F5", ink: "#3A2E39", accent: "#FF7BAC",
+      headerBg: "#FFB6D5", headerFg: "#3A2E39",
+      sealBg: "#FF7BAC", sealFg: "#FFF1F5",
+      accentText: "#FFF1F5", grid: 0.06, border: 2, mono: MONO, jp: JP,
+    },
   };
 
   const WIDGETS = [
