@@ -15,6 +15,7 @@
       headerBg: "#141414", headerFg: "#E9E4D8",
       sealBg: "#D8312A", sealFg: "#E9E4D8",
       accentText: "#E9E4D8", grid: 0.05, border: 2, mono: MONO, jp: JP,
+      header: "bar", chip: "outline", gauge: "blocks", radius: 0, seal: "square", tilt: true,
     },
     terminal: {
       id: "terminal",
@@ -24,6 +25,7 @@
       headerBg: "#00FF66", headerFg: "#08120A",
       sealBg: "#08120A", sealFg: "#00FF66",
       accentText: "#08120A", grid: 0.07, border: 2, mono: MONO, jp: JP,
+      header: "window", chip: "underline", gauge: "ascii", radius: 0, seal: "square",
     },
     swiss: {
       id: "swiss",
@@ -33,6 +35,7 @@
       headerBg: "#111111", headerFg: "#FFFFFF",
       sealBg: "#D7263D", sealFg: "#FFFFFF",
       accentText: "#FFFFFF", grid: 0.04, border: 1, mono: MONO, jp: JP,
+      header: "plain", chip: "solid", gauge: "bar", radius: 0, seal: "circle",
     },
     blueprint: {
       id: "blueprint",
@@ -42,6 +45,7 @@
       headerBg: "#4DA3FF", headerFg: "#0E1B2E",
       sealBg: "#0E1B2E", sealFg: "#4DA3FF",
       accentText: "#0E1B2E", grid: 0.1, border: 2, mono: MONO, jp: JP,
+      header: "tab", chip: "outline", gauge: "blocks", radius: 0, seal: "square",
     },
     vaporwave: {
       id: "vaporwave",
@@ -51,6 +55,7 @@
       headerBg: "#FF71CE", headerFg: "#1A0B2E",
       sealBg: "#00F0FF", sealFg: "#1A0B2E",
       accentText: "#1A0B2E", grid: 0.12, border: 2, mono: MONO, jp: JP,
+      header: "window", chip: "solid", gauge: "bar", radius: 10, seal: "circle",
     },
     risograph: {
       id: "risograph",
@@ -60,6 +65,7 @@
       headerBg: "#17221B", headerFg: "#F3E9D2",
       sealBg: "#FF4B3E", sealFg: "#F3E9D2",
       accentText: "#F3E9D2", grid: 0.06, border: 2, mono: MONO, jp: JP,
+      header: "plain", chip: "outline", gauge: "blocks", radius: 0, seal: "circle",
     },
     dos: {
       id: "dos",
@@ -69,6 +75,7 @@
       headerBg: "#FFFFFF", headerFg: "#0000AA",
       sealBg: "#FFFF55", sealFg: "#0000AA",
       accentText: "#0000AA", grid: 0.1, border: 2, mono: MONO, jp: JP,
+      header: "bar", chip: "solid", gauge: "ascii", radius: 0, seal: "square",
     },
     kawaii: {
       id: "kawaii",
@@ -78,6 +85,98 @@
       headerBg: "#FFB6D5", headerFg: "#3A2E39",
       sealBg: "#FF7BAC", sealFg: "#FFF1F5",
       accentText: "#FFF1F5", grid: 0.06, border: 2, mono: MONO, jp: JP,
+      header: "tab", chip: "solid", gauge: "dots", radius: 12, seal: "circle",
+    },
+    cybercore: {
+      id: "cybercore",
+      name: "サイバーコア",
+      sub: "CYBERCORE",
+      paper: "#06070D", ink: "#E8F3FF", accent: "#00E5FF",
+      headerBg: "#0D1226", headerFg: "#00E5FF",
+      sealBg: "#FF2E97", sealFg: "#06070D",
+      accentText: "#06070D", grid: 0.14, border: 2, mono: MONO, jp: JP,
+      header: "window", chip: "solid", gauge: "bar", radius: 0, seal: "square", glyph: "電",
+    },
+    "frutiger-aero": {
+      id: "frutiger-aero",
+      name: "フルーティガー・エアロ",
+      sub: "FRUTIGER AERO",
+      paper: "#E9F7FF", ink: "#0B4F6C", accent: "#7ED957",
+      headerBg: "#00A8E8", headerFg: "#FFFFFF",
+      sealBg: "#7ED957", sealFg: "#0B4F6C",
+      accentText: "#0B4F6C", grid: 0.05, border: 2, mono: MONO, jp: JP,
+      header: "window", chip: "solid", gauge: "bar", radius: 14, seal: "circle", glyph: "水",
+    },
+    "brutalist-ru": {
+      id: "brutalist-ru",
+      name: "ロシア・ブルータリズム",
+      sub: "RUSSIAN BRUTALISM",
+      paper: "#F0E6D2", ink: "#1A1A1A", accent: "#C8102E",
+      headerBg: "#1A1A1A", headerFg: "#F0E6D2",
+      sealBg: "#C8102E", sealFg: "#F0E6D2",
+      accentText: "#F0E6D2", grid: 0.06, border: 3, mono: MONO, jp: JP,
+      header: "tab", chip: "solid", gauge: "blocks", radius: 0, seal: "square", glyph: "工",
+    },
+    laincore: {
+      id: "laincore",
+      name: "レインコア",
+      sub: "LAINCORE",
+      paper: "#141118", ink: "#B9B3C9", accent: "#7C6BA8",
+      headerBg: "#1E1A26", headerFg: "#B9B3C9",
+      sealBg: "#7C6BA8", sealFg: "#141118",
+      accentText: "#141118", grid: 0.1, border: 1, mono: MONO, jp: JP,
+      header: "plain", chip: "underline", gauge: "dots", radius: 0, seal: "circle", glyph: "層",
+    },
+    dreamcore: {
+      id: "dreamcore",
+      name: "ドリームコア",
+      sub: "DREAMCORE",
+      paper: "#F6ECFF", ink: "#6B5B8E", accent: "#FF9ECF",
+      headerBg: "#E6D6FF", headerFg: "#6B5B8E",
+      sealBg: "#FF9ECF", sealFg: "#FFFFFF",
+      accentText: "#FFFFFF", grid: 0.04, border: 2, mono: MONO, jp: JP,
+      header: "plain", chip: "solid", gauge: "bar", radius: 16, seal: "circle", glyph: "夢",
+    },
+    lgbt: {
+      id: "lgbt",
+      name: "レインボー",
+      sub: "LGBT",
+      paper: "#FFF7FA", ink: "#1F1F28", accent: "#B5179E",
+      headerBg: "#1F1F28", headerFg: "#FFFFFF",
+      sealBg: "#B5179E", sealFg: "#FFFFFF",
+      accentText: "#FFFFFF", grid: 0.04, border: 2, mono: MONO, jp: JP,
+      header: "window", chip: "solid", gauge: "bar", radius: 8, seal: "circle", glyph: "虹",
+      stripe: ["#E40303", "#FF8C00", "#FFED00", "#008026", "#24408E", "#732982"],
+    },
+    furry: {
+      id: "furry",
+      name: "ファーリー",
+      sub: "FURRY",
+      paper: "#FFF1E0", ink: "#3B2A20", accent: "#E07A3F",
+      headerBg: "#3B2A20", headerFg: "#FFF1E0",
+      sealBg: "#E07A3F", sealFg: "#FFF1E0",
+      accentText: "#FFF1E0", grid: 0.05, border: 2, mono: MONO, jp: JP,
+      header: "tab", chip: "solid", gauge: "dots", radius: 12, seal: "circle", glyph: "爪",
+    },
+    witchcore: {
+      id: "witchcore",
+      name: "ウィッチコア",
+      sub: "WITCHCORE",
+      paper: "#F2E8CF", ink: "#2A1B12", accent: "#7A1F2B",
+      headerBg: "#2A1B12", headerFg: "#F2E8CF",
+      sealBg: "#C9A227", sealFg: "#2A1B12",
+      accentText: "#F2E8CF", grid: 0.05, border: 2, mono: MONO, jp: JP,
+      header: "plain", chip: "outline", gauge: "ascii", radius: 0, seal: "circle", glyph: "魔",
+    },
+    internetcore: {
+      id: "internetcore",
+      name: "インターネットコア",
+      sub: "INTERNETCORE",
+      paper: "#D4D0C8", ink: "#000080", accent: "#008000",
+      headerBg: "#000080", headerFg: "#FFFFFF",
+      sealBg: "#008000", sealFg: "#FFFFFF",
+      accentText: "#FFFFFF", grid: 0.08, border: 2, mono: MONO, jp: JP,
+      header: "window", chip: "outline", gauge: "blocks", radius: 0, seal: "square", glyph: "網",
     },
   };
 
@@ -117,7 +216,8 @@
 
   function rect(t, x, y, w, h, o) {
     o = o || {};
-    return `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" ` +
+    const rx = o.rx ? ` rx="${o.rx}"` : "";
+    return `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}"${rx} ` +
       `fill="${o.fill || "none"}" stroke="${o.stroke || "none"}" stroke-width="${o.sw || t.border}"/>`;
   }
 
@@ -126,25 +226,73 @@
       `stroke-width="${t.border}" opacity="${opacity == null ? 1 : opacity}"/>`;
   }
 
+  function sealBg(t, label) {
+    if ((t.seal || "square") === "circle") {
+      return `<circle cx="28" cy="28" r="26" fill="${t.sealBg}"/>` +
+        txt(t, 28, 36, label, { size: 20, weight: 900, fill: t.sealFg, anchor: "middle" });
+    }
+    return `<rect x="0" y="0" width="56" height="56" fill="${t.sealBg}"/>` +
+      txt(t, 28, 37, label, { size: 22, weight: 900, fill: t.sealFg, anchor: "middle" });
+  }
+
+  function header(t, num, jp, en, handle) {
+    const style = t.header || "bar";
+    const handleText = "@" + handle + " ── PROFILE";
+    if (style === "plain") {
+      return txt(t, 40, 48, num, { size: 44, weight: 900, fill: t.accent }) +
+        txt(t, 128, 38, jp, { size: 22, weight: 700, jp: true }) +
+        txt(t, 128 + tw(jp, 22) + 12, 38, "/ " + en, { size: 14, weight: 700, ls: 3, opacity: 0.7 }) +
+        txt(t, 1176, 38, handleText, { size: 12, anchor: "end", ls: 2, opacity: 0.55 }) +
+        `<line x1="0" y1="56" x2="1200" y2="56" stroke="${t.ink}" stroke-width="${Math.max(2, t.border)}"/>`;
+    }
+    if (style === "tab") {
+      const titleW = tw(jp, 19) + tw(en, 14) + 110;
+      return sealBg(t, num) +
+        `<rect x="56" y="0" width="${titleW}" height="56" fill="${t.headerBg}"/>` +
+        txt(t, 72, 36, jp, { size: 19, weight: 700, fill: t.headerFg, jp: true }) +
+        txt(t, 72 + tw(jp, 19) + 12, 36, "/ " + en, { size: 14, weight: 700, fill: t.headerFg, ls: 3, opacity: 0.85 }) +
+        txt(t, 1176, 35, handleText, { size: 12, fill: t.ink, anchor: "end", ls: 2, opacity: 0.55 }) +
+        `<line x1="0" y1="56" x2="1200" y2="56" stroke="${t.ink}" stroke-width="${Math.max(2, t.border)}"/>`;
+    }
+    if (style === "window") {
+      return `<rect x="0" y="0" width="1200" height="56" fill="${t.headerBg}"/>` +
+        `<circle cx="26" cy="28" r="7" fill="${t.accent}"/>` +
+        `<circle cx="50" cy="28" r="7" fill="${t.headerFg}" opacity="0.5"/>` +
+        `<circle cx="74" cy="28" r="7" fill="${t.headerFg}" opacity="0.22"/>` +
+        txt(t, 106, 36, num, { size: 14, weight: 900, fill: t.headerFg, opacity: 0.6 }) +
+        txt(t, 138, 36, jp, { size: 19, weight: 700, fill: t.headerFg, jp: true }) +
+        txt(t, 138 + tw(jp, 19) + 12, 36, "/ " + en, { size: 14, weight: 700, fill: t.headerFg, ls: 3, opacity: 0.85 }) +
+        txt(t, 1176, 35, handleText, { size: 12, fill: t.headerFg, anchor: "end", ls: 2, opacity: 0.6 });
+    }
+    const titleX = 78;
+    return `<rect x="0" y="0" width="1200" height="56" fill="${t.headerBg}"/>` +
+      sealBg(t, num) +
+      txt(t, titleX, 36, jp, { size: 19, weight: 700, fill: t.headerFg, jp: true }) +
+      txt(t, titleX + tw(jp, 19) + 12, 36, "/ " + en, { size: 14, weight: 700, fill: t.headerFg, ls: 3, opacity: 0.85 }) +
+      txt(t, 1176, 35, handleText, { size: 12, fill: t.headerFg, anchor: "end", ls: 2, opacity: 0.7 });
+  }
+
+  function bottomRule(t, h) {
+    if (t.stripe && t.stripe.length) {
+      const width = 1200 / t.stripe.length;
+      return t.stripe.map((color, index) =>
+        `<rect x="${index * width}" y="${h - 6}" width="${width}" height="6" fill="${color}"/>`).join("");
+    }
+    return `<rect x="0" y="${h - 6}" width="1200" height="6" fill="${t.ink}"/>` +
+      `<rect x="0" y="${h - 6}" width="120" height="6" fill="${t.accent}"/>`;
+  }
+
   function frame(t, num, jp, en, body, height, handle) {
     const h = Math.round(56 + height + 6);
     const grid = [];
     for (let x = 0; x <= 1200; x += 40) grid.push(`<line x1="${x}" y1="0" x2="${x}" y2="${h}"/>`);
     for (let y = 0; y <= h; y += 40) grid.push(`<line x1="0" y1="${y}" x2="1200" y2="${y}"/>`);
-    const titleX = 78;
-    const enX = titleX + tw(jp, 19) + 12;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${h}" viewBox="0 0 1200 ${h}" role="img" aria-label="6_BLOQ ─ ${esc(en)}">
   <rect width="1200" height="${h}" fill="${t.paper}"/>
   <g stroke="${t.ink}" stroke-width="1" opacity="${t.grid}">${grid.join("")}</g>
   ${body}
-  <rect x="0" y="0" width="1200" height="56" fill="${t.headerBg}"/>
-  <rect x="0" y="0" width="56" height="56" fill="${t.sealBg}"/>
-  ${txt(t, 28, 37, num, { size: 22, weight: 900, fill: t.sealFg, anchor: "middle" })}
-  ${txt(t, titleX, 36, jp, { size: 19, weight: 700, fill: t.headerFg, jp: true })}
-  ${txt(t, enX, 36, "/ " + en, { size: 14, weight: 700, fill: t.headerFg, ls: 3, opacity: 0.85 })}
-  ${txt(t, 1176, 35, "@" + handle + " ── PROFILE", { size: 12, fill: t.headerFg, anchor: "end", ls: 2, opacity: 0.7 })}
-  <rect x="0" y="${h - 6}" width="1200" height="6" fill="${t.ink}"/>
-  <rect x="0" y="${h - 6}" width="120" height="6" fill="${t.accent}"/>
+  ${header(t, num, jp, en, handle)}
+  ${bottomRule(t, h)}
 </svg>
 `;
   }
@@ -182,15 +330,27 @@
 
   function chips(t, x0, y, maxX, items, accent) {
     const parts = [];
+    const style = t.chip || "outline";
     let x = x0;
     for (const item of items) {
       const w = tw(item, 12) + 26;
       if (x + w > maxX) { x = x0; y += 36; }
-      parts.push(rect(t, x, y - 20, w, 28, { fill: accent ? t.accent : "none", stroke: t.ink }));
-      parts.push(txt(t, x + 13, y, item, {
-        size: 12, weight: 700, ls: 0.5,
-        fill: accent ? t.accentText : t.ink,
-      }));
+      if (style === "underline") {
+        parts.push(txt(t, x, y, item, { size: 12, weight: 700, fill: accent ? t.accent : t.ink }));
+        parts.push(`<line x1="${x}" y1="${y + 6}" x2="${x + tw(item, 12)}" y2="${y + 6}" ` +
+          `stroke="${accent ? t.accent : t.ink}" stroke-width="3"/>`);
+      } else {
+        const solid = style === "solid";
+        parts.push(rect(t, x, y - 20, w, 28, {
+          fill: solid ? (accent ? t.accent : t.ink) : "none",
+          stroke: t.ink,
+          rx: t.radius || 0,
+        }));
+        parts.push(txt(t, x + 13, y, item, {
+          size: 12, weight: 700, ls: 0.5,
+          fill: solid ? (accent ? t.accentText : t.paper) : (accent ? t.accent : t.ink),
+        }));
+      }
       x += w + 8;
     }
     return { svg: parts.join(""), y: y + 36 };
@@ -212,6 +372,39 @@
     return frame(t, "02", "技術", "STACK", parts.join(""), y - 56, p.handle);
   }
 
+  function gauge(t, y, level) {
+    const style = t.gauge || "blocks";
+    const parts = [];
+    if (style === "bar") {
+      parts.push(rect(t, 400, y - 8, 236, 14, { stroke: t.ink }));
+      parts.push(rect(t, 400, y - 8, 236 * level / 5, 14, {
+        fill: level >= 4 ? t.accent : t.ink, stroke: "none",
+      }));
+    } else if (style === "ascii") {
+      parts.push(txt(t, 400, y + 2, "█".repeat(level), {
+        size: 17, weight: 700, fill: level >= 4 ? t.accent : t.ink,
+      }));
+      parts.push(txt(t, 400 + tw("█", 17) * level, y + 2, "░".repeat(5 - level), {
+        size: 17, weight: 700, fill: t.ink, opacity: 0.22,
+      }));
+    } else if (style === "dots") {
+      for (let seg = 0; seg < 5; seg++) {
+        parts.push(`<circle cx="${414 + seg * 44}" cy="${y - 5}" r="9" ` +
+          `fill="${seg < level ? (level >= 4 ? t.accent : t.ink) : "none"}" ` +
+          `stroke="${t.ink}" stroke-width="${t.border}"/>`);
+      }
+    } else {
+      for (let seg = 0; seg < 5; seg++) {
+        parts.push(rect(t, 400 + seg * 50, y - 13, 44, 16, {
+          fill: seg < level ? (level >= 4 ? t.accent : t.ink) : "none",
+          stroke: t.ink,
+          rx: t.radius || 0,
+        }));
+      }
+    }
+    return parts.join("");
+  }
+
   function skills(p, t) {
     const rows = p.skills || [];
     if (!rows.length) return null;
@@ -221,12 +414,7 @@
       const level = Math.max(0, Math.min(5, Number(row.level) || 0));
       parts.push(txt(t, 40, y, String(index + 1).padStart(2, "0"), { size: 11, opacity: 0.45 }));
       parts.push(txt(t, 74, y, row.name, { size: 14, weight: 700 }));
-      for (let seg = 0; seg < 5; seg++) {
-        parts.push(rect(t, 400 + seg * 50, y - 13, 44, 16, {
-          fill: seg < level ? (level >= 4 ? t.accent : t.ink) : "none",
-          stroke: t.ink,
-        }));
-      }
+      parts.push(gauge(t, y, level));
       parts.push(txt(t, 668, y, `${level}/5`, { size: 11, opacity: 0.6 }));
       y += 40;
     });
@@ -283,8 +471,11 @@
         y += 52;
       }
     });
-    parts.push(rect(t, 1050, 180, 76, 76, { fill: t.accent, stroke: "none" }));
-    parts.push(txt(t, 1088, 236, "六", { size: 48, weight: 900, fill: t.accentText, anchor: "middle", jp: true }));
+    const seal = (t.seal || "square") === "circle"
+      ? `<circle cx="1088" cy="218" r="38" fill="${t.accent}"/>`
+      : rect(t, 1050, 180, 76, 76, { fill: t.accent, stroke: "none" });
+    const glyph = txt(t, 1088, 236, t.glyph || "六", { size: 48, weight: 900, fill: t.accentText, anchor: "middle", jp: true });
+    parts.push(t.tilt ? `<g transform="rotate(-4 1088 218)">${seal}${glyph}</g>` : seal + glyph);
     return frame(t, "05", "連絡", "CONTACT", parts.join(""), 300, p.handle);
   }
 
