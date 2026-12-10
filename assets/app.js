@@ -207,6 +207,10 @@
     $("#custom-chip").value = theme.chip || "outline";
     $("#custom-gauge").value = theme.gauge || "blocks";
     $("#custom-seal").value = theme.seal || "square";
+    $("#custom-about").value = theme.aboutStyle || "rows";
+    $("#custom-stack-layout").value = theme.stackStyle || "chips";
+    $("#custom-stats").value = theme.statsStyle || "grid";
+    $("#custom-contact").value = theme.contactStyle || "columns";
     $("#custom-radius").value = theme.radius || 0;
   }
 
@@ -246,6 +250,10 @@
       ["#custom-chip", "chip"],
       ["#custom-gauge", "gauge"],
       ["#custom-seal", "seal"],
+      ["#custom-about", "aboutStyle"],
+      ["#custom-stack-layout", "stackStyle"],
+      ["#custom-stats", "statsStyle"],
+      ["#custom-contact", "contactStyle"],
     ]) {
       $(id).addEventListener("change", (event) => applyCustom({ [key]: event.target.value }));
     }
