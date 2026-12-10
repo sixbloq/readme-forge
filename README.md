@@ -51,6 +51,10 @@ Cada widget se genera para el tema activo con un único motor SVG
 | `terminal` | ターミナル | verde fósforo sobre negro |
 | `swiss` | スイス | blanco y negro con acento rojo |
 | `blueprint` | 設計図 | azul de plano sobre azul marino |
+| `vaporwave` | 蒸気波 | rosa neón y cian sobre violeta |
+| `risograph` | 孔版印刷 | crema, tinta verde y rojo riso |
+| `dos` | DOS | blanco y amarillo sobre azul de terminal |
+| `kawaii` | かわいい | rosa pastel y malva suave |
 
 ## Notas
 
