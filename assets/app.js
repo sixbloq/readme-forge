@@ -55,7 +55,18 @@
     profile: JSON.parse(JSON.stringify(DEFAULT_PROFILE)),
     theme: "brutalist-jp",
     enabled: { about: true, stack: true, skills: true, stats: true, contact: true },
+    custom: null,
   };
+
+  const COLOR_TOKENS = [
+    ["paper", "PAPEL"],
+    ["ink", "TINTA"],
+    ["accent", "ACENTO"],
+    ["headerBg", "FONDO CAB."],
+    ["headerFg", "TEXTO CAB."],
+    ["sealBg", "FONDO SELLO"],
+    ["sealFg", "TEXTO SELLO"],
+  ];
 
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => Array.from(document.querySelectorAll(selector));
@@ -152,6 +163,7 @@
         `<span class="theme-sub">${theme.sub}</span>`;
       button.addEventListener("click", () => {
         state.theme = theme.id;
+        syncCustomControls();
         renderThemes();
         render();
       });
@@ -175,6 +187,71 @@
       });
       box.appendChild(button);
     }
+  }
+
+  // ── personalización de colores ─────────────────────────────
+  function registerCustom() {
+    THEMES.custom = { ...state.custom, id: "custom", name: "カスタム", sub: "CUSTOM" };
+  }
+
+  function syncCustomControls() {
+    const theme = THEMES[state.theme] || THEMES["brutalist-jp"];
+    for (const [token] of COLOR_TOKENS) {
+      const input = document.querySelector(`#custom-colors input[data-token="${token}"]`);
+      if (!input) continue;
+      input.value = theme[token] || "#000000";
+      const code = input.closest(".color-row").querySelector("code");
+      if (code) code.textContent = (theme[token] || "#000000").toUpperCase();
+    }
+    $("#custom-header").value = theme.header || "bar";
+    $("#custom-chip").value = theme.chip || "outline";
+    $("#custom-gauge").value = theme.gauge || "blocks";
+    $("#custom-seal").value = theme.seal || "square";
+    $("#custom-radius").value = theme.radius || 0;
+  }
+
+  function applyCustom(patch) {
+    const base = state.theme === "custom" ? state.custom : { ...THEMES[state.theme] };
+    state.custom = { ...base, ...patch };
+    registerCustom();
+    state.theme = "custom";
+    try {
+      localStorage.setItem("rf-custom", JSON.stringify(state.custom));
+    } catch (error) {
+      /* sin almacenamiento (file:// o modo privado) */
+    }
+    renderThemes();
+    render();
+  }
+
+  function renderCustomControls() {
+    const box = $("#custom-colors");
+    box.innerHTML = "";
+    for (const [token, label] of COLOR_TOKENS) {
+      const row = document.createElement("label");
+      row.className = "color-row";
+      row.innerHTML = `<input type="color" data-token="${token}"/><span>${label}</span><code></code>`;
+      box.appendChild(row);
+      const input = row.querySelector("input");
+      input.addEventListener("input", () => {
+        row.querySelector("code").textContent = input.value.toUpperCase();
+        applyCustom({ [token]: input.value });
+      });
+    }
+  }
+
+  function bindCustom() {
+    for (const [id, key] of [
+      ["#custom-header", "header"],
+      ["#custom-chip", "chip"],
+      ["#custom-gauge", "gauge"],
+      ["#custom-seal", "seal"],
+    ]) {
+      $(id).addEventListener("change", (event) => applyCustom({ [key]: event.target.value }));
+    }
+    $("#custom-radius").addEventListener("input", (event) => {
+      applyCustom({ radius: Number(event.target.value) });
+    });
   }
 
   // ── vista previa ─────────────────────────────────────────────
@@ -309,8 +386,19 @@
 
   // ── arranque ────────────────────────────────────────────────
   function init() {
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem("rf-custom") || "null");
+    } catch (error) {
+      saved = null;
+    }
+    state.custom = { ...THEMES["brutalist-jp"], ...(saved || {}) };
+    registerCustom();
     bindForm();
     bindTabs();
+    renderCustomControls();
+    bindCustom();
+    syncCustomControls();
     renderThemes();
     renderWidgetToggles();
     syncForm();
