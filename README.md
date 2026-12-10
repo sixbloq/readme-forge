@@ -12,7 +12,10 @@ Abre `index.html` en el navegador (funciona sin servidor ni build):
 xdg-open index.html
 ```
 
-- Edita el perfil, el stack, las skills y los enlaces en el panel izquierdo.
+- Edita el perfil, el stack, las skills, los proyectos, la experiencia, las
+  certificaciones y los enlaces en el panel izquierdo.
+- Sube una foto de perfil (se recorta y convierte a data URI para que el SVG sea
+  autocontenido) o deja que `JALAR` la importe de GitHub.
 - Elige uno de los cuatro temas: `日本ブルータリズム`, `ターミナル`, `スイス`, `設計図`.
 - Activa o desactiva secciones.
 - `JALAR` importa repos, estrellas y lenguajes públicos desde la API de GitHub.
@@ -38,7 +41,10 @@ readme-forge/
 | `stack` | chips agrupados por tecnología |
 | `skills` | barras de nivel 1–5 |
 | `stats` | repos, estrellas, años, lenguaje principal y distribución |
-| `contact` | directorio de enlaces en dos columnas |
+| `projects` | proyectos con descripción y tecnología |
+| `experience` | trayectoria con rol, lugar, periodo y descripción |
+| `certs` | certificaciones en dos columnas |
+| `contact` | foto de perfil opcional y directorio de enlaces |
 
 Cada widget se genera para el tema activo con un único motor SVG
 (`assets/render.js`): los temas solo cambian tokens de color, borde y grid.
