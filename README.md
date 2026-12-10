@@ -79,6 +79,13 @@ vaporwave, semitono riso, bisel de ventana, corazones kawaii, HUD cybercore,
 burbujas aero, red de nodos laincore, nubes dreamcore, arcoíris lateral LGBT,
 huellas furry, estrellas y doble marco witchcore y ventana web internetcore.
 
+Y una firma propia de la estética: prompt `$` o `C:\>` en terminal y DOS,
+chips con esquinas biseladas y glitch en cybercore, sello con carita en kawaii
+o huella en furry, medidores arcoíris en LGBT, degradados en Frutiger Aero y
+Vaporwave, bloque de plano técnico en blueprint, franja de obra en
+internetcore, texto vertical en el brutalismo japonés y sello de lacre en
+witchcore.
+
 ## Personalización
 
 En la sección ESTILO de la app, el panel **PERSONALIZAR COLORES** permite:
