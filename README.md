@@ -70,6 +70,12 @@ motor son `header` (`bar` · `tab` · `window` · `plain`), `chip` (`outline` ·
 `solid` · `underline`), `gauge` (`blocks` · `bar` · `ascii` · `dots`), `seal`
 (`square` · `circle`) y `radius`.
 
+Además, cada tema dibuja un motivo de fondo propio: sol japonés, constructivismo
+ruso, scanlines de CRT, retícula suiza, plano técnico, sol con rejilla
+vaporwave, semitono riso, bisel de ventana, corazones kawaii, HUD cybercore,
+burbujas aero, red de nodos laincore, nubes dreamcore, arcoíris lateral LGBT,
+huellas furry, estrellas y doble marco witchcore y ventana web internetcore.
+
 ## Personalización
 
 En la sección ESTILO de la app, el panel **PERSONALIZAR COLORES** permite:
