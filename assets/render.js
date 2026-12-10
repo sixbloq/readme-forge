@@ -9,6 +9,7 @@
   const THEMES = {
     "brutalist-jp": {
       id: "brutalist-jp",
+      motif: "sun",
       name: "日本ブルータリズム",
       sub: "JAPANESE BRUTALISM",
       paper: "#E9E4D8", ink: "#141414", accent: "#D8312A",
@@ -19,6 +20,7 @@
     },
     terminal: {
       id: "terminal",
+      motif: "scanlines",
       name: "ターミナル",
       sub: "TERMINAL",
       paper: "#08120A", ink: "#7DFF9A", accent: "#00FF66",
@@ -29,6 +31,7 @@
     },
     swiss: {
       id: "swiss",
+      motif: "swiss",
       name: "スイス",
       sub: "SWISS",
       paper: "#FFFFFF", ink: "#111111", accent: "#D7263D",
@@ -39,6 +42,7 @@
     },
     blueprint: {
       id: "blueprint",
+      motif: "blueprint",
       name: "設計図",
       sub: "BLUEPRINT",
       paper: "#0E1B2E", ink: "#D8E6FF", accent: "#4DA3FF",
@@ -49,6 +53,7 @@
     },
     vaporwave: {
       id: "vaporwave",
+      motif: "vapor",
       name: "蒸気波",
       sub: "VAPORWAVE",
       paper: "#1A0B2E", ink: "#FF9BD2", accent: "#00F0FF",
@@ -59,6 +64,7 @@
     },
     risograph: {
       id: "risograph",
+      motif: "halftone",
       name: "孔版印刷",
       sub: "RISO",
       paper: "#F3E9D2", ink: "#17221B", accent: "#FF4B3E",
@@ -69,6 +75,7 @@
     },
     dos: {
       id: "dos",
+      motif: "bevel",
       name: "DOS",
       sub: "RETRO",
       paper: "#0000AA", ink: "#FFFFFF", accent: "#FFFF55",
@@ -79,6 +86,7 @@
     },
     kawaii: {
       id: "kawaii",
+      motif: "hearts",
       name: "かわいい",
       sub: "KAWAII",
       paper: "#FFF1F5", ink: "#3A2E39", accent: "#FF7BAC",
@@ -89,6 +97,7 @@
     },
     cybercore: {
       id: "cybercore",
+      motif: "cyber",
       name: "サイバーコア",
       sub: "CYBERCORE",
       paper: "#06070D", ink: "#E8F3FF", accent: "#00E5FF",
@@ -99,6 +108,7 @@
     },
     "frutiger-aero": {
       id: "frutiger-aero",
+      motif: "aero",
       name: "フルーティガー・エアロ",
       sub: "FRUTIGER AERO",
       paper: "#E9F7FF", ink: "#0B4F6C", accent: "#7ED957",
@@ -109,6 +119,7 @@
     },
     "brutalist-ru": {
       id: "brutalist-ru",
+      motif: "constructivist",
       name: "ロシア・ブルータリズム",
       sub: "RUSSIAN BRUTALISM",
       paper: "#F0E6D2", ink: "#1A1A1A", accent: "#C8102E",
@@ -119,6 +130,7 @@
     },
     laincore: {
       id: "laincore",
+      motif: "wire",
       name: "レインコア",
       sub: "LAINCORE",
       paper: "#141118", ink: "#B9B3C9", accent: "#7C6BA8",
@@ -129,6 +141,7 @@
     },
     dreamcore: {
       id: "dreamcore",
+      motif: "dream",
       name: "ドリームコア",
       sub: "DREAMCORE",
       paper: "#F6ECFF", ink: "#6B5B8E", accent: "#FF9ECF",
@@ -139,6 +152,7 @@
     },
     lgbt: {
       id: "lgbt",
+      motif: "rainbow",
       name: "レインボー",
       sub: "LGBT",
       paper: "#FFF7FA", ink: "#1F1F28", accent: "#B5179E",
@@ -150,6 +164,7 @@
     },
     furry: {
       id: "furry",
+      motif: "paws",
       name: "ファーリー",
       sub: "FURRY",
       paper: "#FFF1E0", ink: "#3B2A20", accent: "#E07A3F",
@@ -160,22 +175,26 @@
     },
     witchcore: {
       id: "witchcore",
+      motif: "magic",
       name: "ウィッチコア",
       sub: "WITCHCORE",
       paper: "#F2E8CF", ink: "#2A1B12", accent: "#7A1F2B",
       headerBg: "#2A1B12", headerFg: "#F2E8CF",
       sealBg: "#C9A227", sealFg: "#2A1B12",
-      accentText: "#F2E8CF", grid: 0.05, border: 2, mono: MONO, jp: JP,
+      accentText: "#F2E8CF", grid: 0.05, border: 2,
+      mono: "'Times New Roman', Times, 'Liberation Serif', serif", jp: JP,
       header: "plain", chip: "outline", gauge: "ascii", radius: 0, seal: "circle", glyph: "魔",
     },
     internetcore: {
       id: "internetcore",
+      motif: "web",
       name: "インターネットコア",
       sub: "INTERNETCORE",
       paper: "#D4D0C8", ink: "#000080", accent: "#008000",
       headerBg: "#000080", headerFg: "#FFFFFF",
       sealBg: "#008000", sealFg: "#FFFFFF",
-      accentText: "#FFFFFF", grid: 0.08, border: 2, mono: MONO, jp: JP,
+      accentText: "#FFFFFF", grid: 0.08, border: 2,
+      mono: "'Courier New', Courier, 'Liberation Mono', monospace", jp: JP,
       header: "window", chip: "outline", gauge: "blocks", radius: 0, seal: "square", glyph: "網",
     },
   };
@@ -272,6 +291,174 @@
       txt(t, 1176, 35, handleText, { size: 12, fill: t.headerFg, anchor: "end", ls: 2, opacity: 0.7 });
   }
 
+  function starPath(x, y, s) {
+    return `M ${x} ${y - s} L ${x + s * 0.28} ${y - s * 0.28} L ${x + s} ${y} ` +
+      `L ${x + s * 0.28} ${y + s * 0.28} L ${x} ${y + s} ` +
+      `L ${x - s * 0.28} ${y + s * 0.28} L ${x - s} ${y} ` +
+      `L ${x - s * 0.28} ${y - s * 0.28} Z`;
+  }
+
+  function heartPath(x, y, s) {
+    return `M ${x} ${y + s * 0.9} C ${x - s} ${y + s * 0.2} ${x - s * 0.8} ${y - s * 0.7} ${x} ${y - s * 0.25} ` +
+      `C ${x + s * 0.8} ${y - s * 0.7} ${x + s} ${y + s * 0.2} ${x} ${y + s * 0.9} Z`;
+  }
+
+  function pawPath(x, y, s) {
+    return `<ellipse cx="${x}" cy="${y + s * 0.35}" rx="${s * 0.55}" ry="${s * 0.45}"/>` +
+      `<circle cx="${x - s * 0.55}" cy="${y - s * 0.25}" r="${s * 0.2}"/>` +
+      `<circle cx="${x - s * 0.2}" cy="${y - s * 0.5}" r="${s * 0.2}"/>` +
+      `<circle cx="${x + s * 0.2}" cy="${y - s * 0.5}" r="${s * 0.2}"/>` +
+      `<circle cx="${x + s * 0.55}" cy="${y - s * 0.25}" r="${s * 0.2}"/>`;
+  }
+
+  // ── motivos de fondo por estética ────────────────────────────
+  const MOTIFS = {
+    sun(t) {
+      return `<circle cx="1030" cy="220" r="150" fill="${t.accent}" opacity="0.06"/>` +
+        `<circle cx="1030" cy="220" r="118" fill="none" stroke="${t.accent}" stroke-width="1" opacity="0.1"/>`;
+    },
+    constructivist(t, h) {
+      return `<path d="M 0 0 L 250 0 L 0 ${Math.min(360, h)} Z" fill="${t.accent}" opacity="0.08"/>` +
+        `<rect x="820" y="0" width="180" height="${h}" fill="${t.ink}" opacity="0.03" transform="rotate(-12 910 ${h / 2})"/>` +
+        `<circle cx="1060" cy="140" r="60" fill="${t.accent}" opacity="0.07"/>`;
+    },
+    scanlines(t, h) {
+      const parts = [];
+      for (let y = 0; y < h; y += 5) {
+        parts.push(`<line x1="0" y1="${y}" x2="1200" y2="${y}" stroke="${t.ink}" stroke-width="1" opacity="0.04"/>`);
+      }
+      return parts.join("");
+    },
+    swiss(t, h) {
+      return `<rect x="0" y="${h * 0.72}" width="1200" height="1" fill="${t.ink}" opacity="0.12"/>` +
+        `<rect x="840" y="56" width="1" height="${h - 62}" fill="${t.ink}" opacity="0.12"/>` +
+        `<circle cx="1090" cy="120" r="26" fill="${t.accent}" opacity="0.12"/>`;
+    },
+    blueprint(t, h) {
+      const parts = [];
+      for (let x = 40; x < 1200; x += 80) {
+        parts.push(`<line x1="${x}" y1="56" x2="${x}" y2="66" stroke="${t.ink}" stroke-width="1" opacity="0.2"/>`);
+      }
+      for (let y = 80; y < h; y += 80) {
+        parts.push(`<line x1="0" y1="${y}" x2="10" y2="${y}" stroke="${t.ink}" stroke-width="1" opacity="0.2"/>`);
+      }
+      parts.push(`<line x1="40" y1="56" x2="40" y2="${h}" stroke="${t.ink}" stroke-width="1" stroke-dasharray="4 6" opacity="0.12"/>`);
+      parts.push(`<line x1="0" y1="${h - 40}" x2="1200" y2="${h - 40}" stroke="${t.ink}" stroke-width="1" stroke-dasharray="4 6" opacity="0.12"/>`);
+      return parts.join("");
+    },
+    vapor(t, h) {
+      const parts = [];
+      const cx = 980, cy = 200, r = 120;
+      parts.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${t.accent}" opacity="0.16"/>`);
+      for (let y = cy - r + 8; y < cy + r; y += 12) {
+        parts.push(`<rect x="${cx - r}" y="${y}" width="${2 * r}" height="4" fill="${t.paper}" opacity="0.85"/>`);
+      }
+      for (let i = 0; i < 8; i++) {
+        const x = 600 + i * 80;
+        parts.push(`<line x1="${x}" y1="${h - 6}" x2="600" y2="${h - 140}" stroke="${t.ink}" stroke-width="1" opacity="0.08"/>`);
+      }
+      for (let j = 0; j < 4; j++) {
+        const y = h - 140 + j * 34;
+        parts.push(`<line x1="0" y1="${y}" x2="1200" y2="${y}" stroke="${t.ink}" stroke-width="1" opacity="0.08"/>`);
+      }
+      return parts.join("");
+    },
+    halftone(t, h) {
+      const parts = [];
+      for (let y = 70; y < h; y += 22) {
+        for (let x = 10; x < 1200; x += 22) {
+          parts.push(`<circle cx="${x}" cy="${y}" r="2.2" fill="${t.accent}" opacity="0.1"/>`);
+        }
+      }
+      return parts.join("");
+    },
+    bevel(t, h) {
+      return `<rect x="4" y="60" width="1192" height="${h - 70}" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>` +
+        `<rect x="6" y="62" width="1188" height="${h - 74}" fill="none" stroke="${t.ink}" stroke-width="1" opacity="0.5"/>`;
+    },
+    hearts(t) {
+      const spots = [[1050, 150, 18], [1100, 260, 12], [980, 340, 10], [120, 380, 14], [1120, 90, 9]];
+      return spots.map(([x, y, s]) => `<path d="${heartPath(x, y, s)}" fill="${t.accent}" opacity="0.12"/>`).join("");
+    },
+    cyber(t, h) {
+      const parts = [];
+      for (let y = 60; y < h; y += 6) {
+        parts.push(`<line x1="0" y1="${y}" x2="1200" y2="${y}" stroke="${t.ink}" stroke-width="1" opacity="0.03"/>`);
+      }
+      const c = 26;
+      for (const [x, y, dx, dy] of [[0, 56, 1, 1], [1200, 56, -1, 1], [0, h - 6, 1, -1], [1200, h - 6, -1, -1]]) {
+        parts.push(`<path d="M ${x} ${y + dy * c} V ${y} H ${x + dx * c}" fill="none" stroke="${t.accent}" stroke-width="3" opacity="0.5"/>`);
+      }
+      parts.push(`<circle cx="1120" cy="${h - 80}" r="40" fill="none" stroke="${t.accent}" stroke-width="1" opacity="0.15" stroke-dasharray="6 8"/>`);
+      return parts.join("");
+    },
+    aero(t) {
+      const bubbles = [[1000, 130, 60], [1080, 220, 26], [920, 300, 40], [1110, 360, 14], [120, 330, 30], [180, 420, 16]];
+      const parts = bubbles.map(([x, y, r]) =>
+        `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFFFFF" opacity="0.16"/>` +
+        `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${t.ink}" stroke-width="1" opacity="0.12"/>`);
+      parts.push(`<path d="M 0 56 H 1200 V 120 Q 900 190 600 120 Q 300 60 0 140 Z" fill="#FFFFFF" opacity="0.25"/>`);
+      return parts.join("");
+    },
+    wire(t, h) {
+      const nodes = [[900, 120], [1050, 90], [980, 230], [1120, 300], [860, 320], [1010, 380], [150, 150], [260, 300], [90, 380]];
+      const links = [[0, 1], [0, 2], [2, 3], [1, 3], [2, 4], [4, 5], [2, 5], [6, 7], [7, 8], [6, 8]];
+      const parts = links.map(([a, b]) =>
+        `<line x1="${nodes[a][0]}" y1="${nodes[a][1]}" x2="${nodes[b][0]}" y2="${nodes[b][1]}" stroke="${t.ink}" stroke-width="1" opacity="0.12"/>`);
+      for (const [x, y] of nodes) {
+        parts.push(`<circle cx="${x}" cy="${y}" r="3" fill="none" stroke="${t.accent}" stroke-width="1" opacity="0.35"/>`);
+      }
+      for (let y2 = 60; y2 < h; y2 += 6) {
+        parts.push(`<line x1="0" y1="${y2}" x2="1200" y2="${y2}" stroke="${t.ink}" stroke-width="1" opacity="0.025"/>`);
+      }
+      return parts.join("");
+    },
+    dream(t) {
+      const clouds = [[980, 150, 70], [1060, 170, 50], [900, 170, 45], [160, 360, 60], [230, 350, 40], [110, 350, 35]];
+      const parts = clouds.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${t.accent}" opacity="0.1"/>`);
+      const stars = [[1050, 110, 10], [920, 250, 7], [1110, 300, 5], [200, 250, 8], [150, 430, 6]];
+      stars.forEach(([x, y, s]) => parts.push(`<path d="${starPath(x, y, s)}" fill="${t.accent}" opacity="0.35"/>`));
+      return parts.join("");
+    },
+    rainbow(t, h) {
+      const colors = t.stripe || [];
+      const step = (h - 62) / Math.max(1, colors.length);
+      return colors.map((color, index) =>
+        `<rect x="0" y="${56 + index * step}" width="8" height="${step}" fill="${color}" opacity="0.7"/>`).join("");
+    },
+    paws(t) {
+      const spots = [[1030, 160, 26], [1090, 300, 18], [940, 380, 14], [150, 300, 20]];
+      return spots.map(([x, y, s]) => `<g fill="${t.accent}" opacity="0.14">${pawPath(x, y, s)}</g>`).join("");
+    },
+    magic(t, h) {
+      const parts = [];
+      const stars = [[1000, 140, 12], [1080, 240, 7], [930, 320, 9], [180, 200, 8], [120, 400, 10], [1120, 420, 6]];
+      stars.forEach(([x, y, s]) => parts.push(`<path d="${starPath(x, y, s)}" fill="${t.sealBg}" opacity="0.5"/>`));
+      parts.push(`<path d="M 1060 120 a 26 26 0 1 1 -20 -44 a 20 20 0 1 0 20 44 Z" fill="${t.sealBg}" opacity="0.25"/>`);
+      parts.push(`<rect x="14" y="70" width="1172" height="${h - 90}" fill="none" stroke="${t.sealBg}" stroke-width="1" opacity="0.35"/>`);
+      parts.push(`<rect x="20" y="76" width="1160" height="${h - 102}" fill="none" stroke="${t.sealBg}" stroke-width="1" opacity="0.2"/>`);
+      return parts.join("");
+    },
+    web(t, h) {
+      const parts = [];
+      for (let y = 64; y < h; y += 8) {
+        for (let x = 4; x < 1200; x += 8) {
+          if ((x + y) % 16 === 0) {
+            parts.push(`<rect x="${x}" y="${y}" width="2" height="2" fill="${t.ink}" opacity="0.06"/>`);
+          }
+        }
+      }
+      parts.push(`<rect x="4" y="60" width="1192" height="${h - 70}" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.8"/>`);
+      parts.push(`<rect x="6" y="62" width="1188" height="${h - 74}" fill="none" stroke="${t.ink}" stroke-width="1" opacity="0.5"/>`);
+      return parts.join("");
+    },
+  };
+
+  function motif(t, h) {
+    const fn = MOTIFS[t.motif];
+    return fn ? fn(t, h) : "";
+  }
+
   function bottomRule(t, h) {
     if (t.stripe && t.stripe.length) {
       const width = 1200 / t.stripe.length;
@@ -290,6 +477,7 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${h}" viewBox="0 0 1200 ${h}" role="img" aria-label="6_BLOQ ─ ${esc(en)}">
   <rect width="1200" height="${h}" fill="${t.paper}"/>
   <g stroke="${t.ink}" stroke-width="1" opacity="${t.grid}">${grid.join("")}</g>
+  ${motif(t, h)}
   ${body}
   ${header(t, num, jp, en, handle)}
   ${bottomRule(t, h)}
