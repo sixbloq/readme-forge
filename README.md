@@ -20,6 +20,14 @@ xdg-open index.html
 - Activa o desactiva secciones.
 - `JALAR` importa repos, estrellas y lenguajes públicos desde la API de GitHub.
 - `EXPORTAR .ZIP` descarga `README.md` + `assets/*.svg`.
+- El selector `ES / EN / FR` de la barra superior cambia el idioma de toda la
+  interfaz (se guarda en `localStorage`).
+
+## Idiomas
+
+La interfaz está disponible en **español**, **inglés** y **francés**. Los textos
+viven en `assets/i18n.js`; el HTML usa claves `data-i18n`, `data-i18n-html` y
+`data-i18n-ph`, y la app las aplica al cambiar de idioma.
 
 ## Estructura
 
