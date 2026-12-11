@@ -255,6 +255,20 @@
       mono: "'Courier New', Courier, 'Liberation Mono', monospace", jp: JP,
       header: "window", chip: "outline", gauge: "blocks", radius: 0, seal: "square", glyph: "網",
     },
+    neumorphism: {
+      id: "neumorphism",
+      motif: "neu",
+      step: 40,
+      aboutStyle: "rows", stackStyle: "chips", statsStyle: "grid", contactStyle: "columns",
+      name: "ニューモーフィズム",
+      sub: "NEUMORPHISM",
+      paper: "#E0E5EC", ink: "#3B4453", accent: "#B8C5D6",
+      headerBg: "#E0E5EC", headerFg: "#3B4453",
+      sealBg: "#D1D9E6", sealFg: "#3B4453",
+      accentInk: "#4E5E75",
+      accentText: "#25303F", grid: 0.03, border: 2, mono: SANS, jp: JP,
+      header: "plain", chip: "outline", gauge: "bar", radius: 10, seal: "circle", glyph: "柔",
+    },
   };
 
   const WIDGETS = [
@@ -566,6 +580,13 @@
       parts.push(`<rect x="4" y="60" width="1192" height="${h - 70}" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.8"/>`);
       parts.push(`<rect x="6" y="62" width="1188" height="${h - 74}" fill="none" stroke="${t.ink}" stroke-width="1" opacity="0.5"/>`);
       return parts.join("");
+    },
+    neu(t) {
+      const blobs = [[980, 140, 90], [1090, 320, 50], [120, 360, 70], [200, 150, 40]];
+      return blobs.map(([x, y, r]) =>
+        `<circle cx="${x - 4}" cy="${y - 4}" r="${r}" fill="#FFFFFF" opacity="0.55"/>` +
+        `<circle cx="${x + 5}" cy="${y + 5}" r="${r}" fill="${t.ink}" opacity="0.1"/>` +
+        `<circle cx="${x}" cy="${y}" r="${r}" fill="${t.paper}"/>`).join("");
     },
   };
 
