@@ -12,6 +12,7 @@
   const THEMES = {
     "brutalist-jp": {
       id: "brutalist-jp",
+      accentInk: "#A8231A",
       step: 40,
       motif: "sun",
       vertical: "日本ブルータリズム",
@@ -21,7 +22,7 @@
       paper: "#E9E4D8", ink: "#141414", accent: "#D8312A",
       headerBg: "#141414", headerFg: "#E9E4D8",
       sealBg: "#D8312A", sealFg: "#E9E4D8",
-      accentText: "#E9E4D8", grid: 0.05, border: 2, mono: MONO, jp: JP,
+      accentText: "#FFFFFF", grid: 0.05, border: 2, mono: MONO, jp: JP,
       header: "bar", chip: "outline", gauge: "blocks", radius: 0, seal: "square", tilt: true,
     },
     terminal: {
@@ -81,6 +82,7 @@
     },
     risograph: {
       id: "risograph",
+      accentInk: "#B3261E",
       step: 24,
       motif: "halftone",
       glitch: true,
@@ -89,8 +91,8 @@
       sub: "RISO",
       paper: "#F3E9D2", ink: "#17221B", accent: "#FF4B3E",
       headerBg: "#17221B", headerFg: "#F3E9D2",
-      sealBg: "#FF4B3E", sealFg: "#F3E9D2",
-      accentText: "#F3E9D2", grid: 0.06, border: 2, mono: MONO, jp: JP,
+      sealBg: "#B3261E", sealFg: "#F3E9D2",
+      accentText: "#101A13", grid: 0.06, border: 2, mono: MONO, jp: JP,
       header: "plain", chip: "outline", gauge: "blocks", radius: 0, seal: "circle",
     },
     dos: {
@@ -109,6 +111,7 @@
     },
     kawaii: {
       id: "kawaii",
+      accentInk: "#B03A6E",
       step: 32,
       motif: "hearts",
       face: true,
@@ -117,9 +120,9 @@
       sub: "KAWAII",
       paper: "#FFF1F5", ink: "#3A2E39", accent: "#FF7BAC",
       headerBg: "#FFB6D5", headerFg: "#3A2E39",
-      sealBg: "#FF7BAC", sealFg: "#FFF1F5",
-      accentText: "#FFF1F5", grid: 0.06, border: 2, mono: ROUND, jp: JP,
-      header: "tab", chip: "solid", gauge: "dots", radius: 12, seal: "circle",
+      sealBg: "#FF7BAC", sealFg: "#3A2E39",
+      accentText: "#3A2E39", grid: 0.06, border: 3, mono: ROUND, jp: JP,
+      header: "tab", chip: "solid", gauge: "dots", radius: 16, seal: "circle",
     },
     cybercore: {
       id: "cybercore",
@@ -137,6 +140,7 @@
     },
     "frutiger-aero": {
       id: "frutiger-aero",
+      accentInk: "#2E7D32",
       step: 64,
       motif: "aero",
       gradientAccent: ["#8EF0B0", "#00A8E8"],
@@ -144,7 +148,7 @@
       name: "フルーティガー・エアロ",
       sub: "FRUTIGER AERO",
       paper: "#E9F7FF", ink: "#0B4F6C", accent: "#7ED957",
-      headerBg: "#00A8E8", headerFg: "#FFFFFF",
+      headerBg: "#0077B6", headerFg: "#FFFFFF",
       sealBg: "#7ED957", sealFg: "#0B4F6C",
       accentText: "#0B4F6C", grid: 0.05, border: 2, mono: SANS, jp: JP,
       header: "window", chip: "solid", gauge: "bar", radius: 14, seal: "circle", glyph: "水",
@@ -164,6 +168,7 @@
     },
     laincore: {
       id: "laincore",
+      accentInk: "#A99BD0",
       step: 20,
       motif: "wire",
       aboutStyle: "terminal", stackStyle: "inline", statsStyle: "grid", contactStyle: "list",
@@ -172,20 +177,21 @@
       paper: "#141118", ink: "#B9B3C9", accent: "#7C6BA8",
       headerBg: "#1E1A26", headerFg: "#B9B3C9",
       sealBg: "#7C6BA8", sealFg: "#141118",
-      accentText: "#141118", grid: 0.1, border: 1, mono: MONO, jp: JP,
+      accentText: "#FFFFFF", grid: 0.1, border: 1, mono: MONO, jp: JP,
       header: "plain", chip: "underline", gauge: "dots", radius: 0, seal: "circle", glyph: "層",
     },
     dreamcore: {
       id: "dreamcore",
+      accentInk: "#B23B7E",
       step: 48,
       motif: "dream",
       aboutStyle: "poster", stackStyle: "chips", statsStyle: "hero", contactStyle: "chips",
       name: "ドリームコア",
       sub: "DREAMCORE",
       paper: "#F6ECFF", ink: "#6B5B8E", accent: "#FF9ECF",
-      headerBg: "#E6D6FF", headerFg: "#6B5B8E",
-      sealBg: "#FF9ECF", sealFg: "#FFFFFF",
-      accentText: "#FFFFFF", grid: 0.04, border: 2, mono: ROUND, jp: JP,
+      headerBg: "#E6D6FF", headerFg: "#574775",
+      sealBg: "#B23B7E", sealFg: "#FFFFFF",
+      accentText: "#2A1B36", grid: 0.04, border: 2, mono: ROUND, jp: JP,
       header: "plain", chip: "solid", gauge: "bar", radius: 16, seal: "circle", glyph: "夢",
     },
     lgbt: {
@@ -205,6 +211,7 @@
     },
     furry: {
       id: "furry",
+      accentInk: "#A64B1E",
       step: 32,
       motif: "paws",
       paw: true,
@@ -213,8 +220,8 @@
       sub: "FURRY",
       paper: "#FFF1E0", ink: "#3B2A20", accent: "#E07A3F",
       headerBg: "#3B2A20", headerFg: "#FFF1E0",
-      sealBg: "#E07A3F", sealFg: "#FFF1E0",
-      accentText: "#FFF1E0", grid: 0.05, border: 2, mono: ROUND, jp: JP,
+      sealBg: "#A64B1E", sealFg: "#FFF1E0",
+      accentText: "#1F1410", grid: 0.05, border: 2, mono: ROUND, jp: JP,
       header: "tab", chip: "solid", gauge: "dots", radius: 12, seal: "circle", glyph: "爪",
     },
     witchcore: {
@@ -234,6 +241,7 @@
     },
     internetcore: {
       id: "internetcore",
+      accentInk: "#005A00",
       step: 16,
       motif: "web",
       construction: true,
@@ -328,7 +336,7 @@
     function title(x, y, size, fill) {
       const offset = pre ? tw(pre, size) : 0;
       const parts = [];
-      if (pre) parts.push(txt(t, x, y, pre, { size, weight: 700, fill: t.accent }));
+      if (pre) parts.push(txt(t, x, y, pre, { size, weight: 700, fill, opacity: 0.7 }));
       if (t.glitch) {
         parts.push(txt(t, x + offset + 2, y + 1, jp, {
           size, weight: 700, jp: true, fill: t.sealBg, opacity: 0.55,
@@ -359,7 +367,7 @@
     }
 
     if (style === "plain") {
-      return txt(t, 40, 48, num, { size: 44, weight: 900, fill: t.accent }) +
+      return txt(t, 40, 48, num, { size: 44, weight: 900, fill: accentInk(t) }) +
         title(128, 38, 22, t.ink) +
         meta(1176, 38, t.ink, 0.55) +
         `<line x1="0" y1="56" x2="1200" y2="56" stroke="${t.ink}" stroke-width="${Math.max(2, t.border)}"/>`;
@@ -721,7 +729,7 @@
         }
       } else {
         parts.push(txt(t, 400, y + 2, "█".repeat(level), {
-          size: 17, weight: 700, fill: level >= 4 ? t.accent : t.ink,
+          size: 17, weight: 700, fill: level >= 4 ? accentInk(t) : t.ink,
         }));
       }
       parts.push(txt(t, 400 + tw("█", 17) * level, y + 2, "░".repeat(5 - level), {
@@ -748,6 +756,7 @@
     const rows = p.skills || [];
     if (!rows.length) return null;
     const parts = [];
+    const LEVEL_JP = ["", "入門", "初級", "初中級", "中〜上級", "上級"];
     let y = 100;
     rows.forEach((row, index) => {
       const level = Math.max(0, Math.min(5, Number(row.level) || 0));
@@ -755,6 +764,7 @@
       parts.push(txt(t, 74, y, row.name, { size: 14, weight: 700 }));
       parts.push(gauge(t, y, level));
       parts.push(txt(t, 668, y, `${level}/5`, { size: 11, opacity: 0.6 }));
+      parts.push(txt(t, 1160, y, LEVEL_JP[level] || "", { size: 12, anchor: "end", opacity: 0.45, jp: true }));
       y += 40;
     });
     return frame(t, "03", "技能", "SKILLS", parts.join(""), y + 16 - 56, p.handle);
@@ -808,7 +818,7 @@
         const textW = tw(item.label, 10) + ls * Math.max(0, item.label.length - 1);
         const boxW = textW + 16;
         parts.push(rect(t, x, y - 14, boxW, 20, { stroke: t.accent }));
-        parts.push(txt(t, x + 8, y - 0.5, item.label, { size: 10, weight: 700, fill: t.accent, ls }));
+        parts.push(txt(t, x + 8, y - 0.5, item.label, { size: 10, weight: 700, fill: accentInk(t), ls }));
         parts.push(txt(t, x, y + 27, clip(item.value, 380, 13), { size: 13 }));
         y += 52;
       }
@@ -826,9 +836,9 @@
         ? `<circle cx="1088" cy="218" r="38" fill="${t.accent}"/>`
         : rect(t, 1050, 180, 76, 76, { fill: t.accent, stroke: "none" });
       let glyph;
-      if (t.face) glyph = sealFace(1088, 222, 18, t.accentText);
-      else if (t.paw) glyph = sealPaw(1088, 218, 26, t.accentText);
-      else glyph = txt(t, 1088, 236, t.glyph || "六", { size: 48, weight: 900, fill: t.accentText, anchor: "middle", jp: true });
+      if (t.face) glyph = sealFace(1088, 222, 18, t.sealFg);
+      else if (t.paw) glyph = sealPaw(1088, 218, 26, t.sealFg);
+      else glyph = txt(t, 1088, 236, t.glyph || "六", { size: 48, weight: 900, fill: t.sealFg, anchor: "middle", jp: true });
       inner = shape + glyph;
     }
     parts.push(t.tilt ? `<g transform="rotate(-4 1088 218)">${inner}</g>` : inner);
@@ -853,7 +863,7 @@
     if (p.role) { parts.push(txt(t, 40, y, clip(p.role, 640, 13), { size: 13 })); y += 30; }
     for (const [tag, value] of [["NOW", p.now], ["ASK", p.askMe]]) {
       if (!value) continue;
-      parts.push(txt(t, 40, y, tag, { size: 10, weight: 800, fill: t.accent, ls: 2 }));
+      parts.push(txt(t, 40, y, tag, { size: 10, weight: 800, fill: accentInk(t), ls: 2 }));
       parts.push(txt(t, 84, y, clip(value, 600, 12), { size: 12 }));
       y += 24;
     }
@@ -872,7 +882,7 @@
   function aboutTerminal(p, t) {
     const parts = [];
     let y = 96;
-    parts.push(txt(t, 40, y, "$ whoami", { size: 13, weight: 700, fill: t.accent }));
+    parts.push(txt(t, 40, y, "$ whoami", { size: 13, weight: 700, fill: accentInk(t) }));
     y += 28;
     for (const [key, value] of [
       ["name", p.name], ["alias", p.alias], ["base", [p.location, p.tz].filter(Boolean).join(" ── ")],
@@ -886,7 +896,7 @@
     y += 10;
     for (const [cmd, value] of [["$ cat now.txt", p.now], ["$ cat ask.txt", p.askMe]]) {
       if (!value) continue;
-      parts.push(txt(t, 40, y, cmd, { size: 12, weight: 700, fill: t.accent }));
+      parts.push(txt(t, 40, y, cmd, { size: 12, weight: 700, fill: accentInk(t) }));
       parts.push(txt(t, 200, y, clip(value, 800, 12), { size: 12 }));
       y += 24;
     }
@@ -921,7 +931,7 @@
       const x = 40 + col * colW;
       const y = rowY[row];
       parts.push(rect(t, x, y - 22, 9, 9, { fill: t.accent, stroke: "none" }));
-      parts.push(txt(t, x + 20, y - 12, name, { size: 12, weight: 800, ls: 1.5 }));
+      parts.push(txt(t, x + 20, y - 12, clip(name, colW - 30, 12), { size: 12, weight: 800, ls: 1.5 }));
       items.forEach((item, i) => {
         parts.push(txt(t, x, y + 16 + i * 22, "· " + item, { size: 12 }));
       });
@@ -936,8 +946,10 @@
     const parts = [];
     let y = 96;
     for (const [name, items] of groups) {
-      parts.push(txt(t, 40, y, name, { size: 11, weight: 800, fill: t.accent, ls: 2 }));
-      parts.push(txt(t, 40 + tw(name, 11) + 18, y, items.join(" · "), { size: 13 }));
+      parts.push(txt(t, 40, y, name, { size: 11, weight: 800, fill: accentInk(t), ls: 2 }));
+      const label = items.join(" · ");
+      const room = 1160 - (40 + tw(name, 11) + 18);
+      parts.push(txt(t, 40 + tw(name, 11) + 18, y, clip(label, room, 13), { size: 13 }));
       y += 36;
     }
     return frame(t, "02", "技術", "STACK", parts.join(""), y - 56 + 6, p.handle);
@@ -955,7 +967,7 @@
     if (!s.repos && !s.stars && !langs.length) return null;
     const parts = [];
     const top = langs[0] || ["─", 0];
-    parts.push(txt(t, 40, 130, `${top[1]}%`, { size: 92, weight: 800, fill: t.accent, ls: -4 }));
+    parts.push(txt(t, 40, 130, `${top[1]}%`, { size: 92, weight: 800, fill: accentInk(t), ls: -4 }));
     parts.push(txt(t, 46, 162, top[0], { size: 18, weight: 700, ls: 2 }));
     const y = 210;
     [["REPOS", s.repos], ["STARS", s.stars], ["YEARS", s.years]].forEach(([key, value], i) => {
@@ -1028,7 +1040,7 @@
       const ls = 1.5;
       const textW = tw(item.label, 10) + ls * Math.max(0, item.label.length - 1);
       parts.push(rect(t, 40, y - 14, textW + 16, 20, { stroke: t.accent }));
-      parts.push(txt(t, 48, y - 0.5, item.label, { size: 10, weight: 700, fill: t.accent, ls }));
+      parts.push(txt(t, 48, y - 0.5, item.label, { size: 10, weight: 700, fill: accentInk(t), ls }));
       parts.push(txt(t, 160, y, clip(item.value, 800, 14), { size: 14 }));
       parts.push(line(t, 40, y + 16, 1160, y + 16, 0.1));
       y += 38;
@@ -1065,7 +1077,7 @@
       parts.push(txt(t, 74, y, clip(item.name || "─", 700, 15), { size: 15, weight: 800 }));
       if (item.tech) {
         parts.push(txt(t, 1160, y, clip(item.tech, 240, 10), {
-          size: 10, weight: 700, fill: t.accent, anchor: "end", ls: 1,
+          size: 10, weight: 700, fill: accentInk(t), anchor: "end", ls: 1,
         }));
       }
       if (item.desc) parts.push(txt(t, 74, y + 20, clip(item.desc, 1000, 12), { size: 12, opacity: 0.75 }));
@@ -1089,7 +1101,7 @@
           size: 10, weight: 700, anchor: "end", opacity: 0.6, ls: 1,
         }));
       }
-      if (item.place) parts.push(txt(t, 74, y + 20, clip(item.place, 700, 12), { size: 12, weight: 700, fill: t.accent }));
+      if (item.place) parts.push(txt(t, 74, y + 20, clip(item.place, 700, 12), { size: 12, weight: 700, fill: accentInk(t) }));
       if (item.desc) parts.push(txt(t, 74, y + 38, clip(item.desc, 1000, 12), { size: 12, opacity: 0.7 }));
       y += 62;
     });
@@ -1127,6 +1139,10 @@
 
   function accentPaint(t) {
     return t.gradientAccent ? `url(#${t.uid}-grad)` : t.accent;
+  }
+
+  function accentInk(t) {
+    return t.accentInk || t.accent;
   }
 
   function renderWidget(id, profile, theme) {
