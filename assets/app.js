@@ -3,6 +3,7 @@
   "use strict";
 
   const { THEMES, WIDGETS, renderWidget, buildReadme } = window.RF;
+  const I18N = window.RFI18N || { es: {} };
 
   // ── datos de arranque ────────────────────────────────────────
   const DEFAULT_PROFILE = {
@@ -69,17 +70,64 @@
     theme: "brutalist-jp",
     enabled: { about: true, stack: true, skills: true, stats: true, projects: true, experience: true, certs: true, contact: true },
     custom: null,
+    lang: "es",
   };
 
   const COLOR_TOKENS = [
-    ["paper", "PAPEL"],
-    ["ink", "TINTA"],
-    ["accent", "ACENTO"],
-    ["headerBg", "FONDO CAB."],
-    ["headerFg", "TEXTO CAB."],
-    ["sealBg", "FONDO SELLO"],
-    ["sealFg", "TEXTO SELLO"],
+    ["paper", "colorPaper"],
+    ["ink", "colorInk"],
+    ["accent", "colorAccent"],
+    ["headerBg", "colorHeaderBg"],
+    ["headerFg", "colorHeaderFg"],
+    ["sealBg", "colorSealBg"],
+    ["sealFg", "colorSealFg"],
   ];
+
+  // ── idioma ──────────────────────────────────────────────────
+  function t(key, vars) {
+    const dict = I18N[state.lang] || {};
+    let value = dict[key] || (I18N.es && I18N.es[key]) || key;
+    if (vars) {
+      for (const [name, replacement] of Object.entries(vars)) {
+        value = value.replace(`{${name}}`, replacement);
+      }
+    }
+    return value;
+  }
+
+  function loadLang() {
+    try {
+      const saved = localStorage.getItem("rf-lang");
+      if (saved && ["es", "en", "fr"].includes(saved)) return saved;
+    } catch (error) { /* sin almacenamiento */ }
+    const nav = (navigator.language || "es").slice(0, 2);
+    return ["es", "en", "fr"].includes(nav) ? nav : "es";
+  }
+
+  function applyLanguage(lang) {
+    state.lang = ["es", "en", "fr"].includes(lang) ? lang : "es";
+    document.documentElement.lang = state.lang;
+    document.title = t("docTitle");
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      el.innerHTML = t(el.dataset.i18nHtml);
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+      el.placeholder = t(el.dataset.i18nPh);
+    });
+    document.querySelectorAll(".lang").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.lang === state.lang));
+    });
+    try {
+      localStorage.setItem("rf-lang", state.lang);
+    } catch (error) { /* sin almacenamiento */ }
+    renderCustomControls();
+    syncCustomControls();
+    syncAvatar();
+    render();
+  }
 
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => Array.from(document.querySelectorAll(selector));
@@ -178,7 +226,7 @@
     const box = $("#avatar-preview");
     if (!box) return;
     box.innerHTML = "";
-    if (!state.profile.avatar) { box.textContent = "sin foto"; return; }
+    if (!state.profile.avatar) { box.textContent = t("avatarNone"); return; }
     const img = document.createElement("img");
     img.src = state.profile.avatar;
     img.alt = "Foto de perfil";
@@ -418,7 +466,7 @@
       const button = document.createElement("button");
       button.type = "button";
       button.className = "btn";
-      button.textContent = "DESCARGAR";
+      button.textContent = t("download");
       button.addEventListener("click", () => download(file.name.split("/").pop(), file.text));
       row.appendChild(button);
       pane.appendChild(row);
@@ -457,15 +505,15 @@
   // ── importar de GitHub ──────────────────────────────────────
   async function githubJson(url) {
     const response = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
-    if (response.status === 403) throw new Error("límite de la API alcanzado; espera una hora o usa un token");
-    if (response.status === 404) throw new Error("usuario no encontrado");
-    if (!response.ok) throw new Error(`GitHub respondió ${response.status}`);
+    if (response.status === 403) throw new Error(t("githubLimit"));
+    if (response.status === 404) throw new Error(t("githubNotFound"));
+    if (!response.ok) throw new Error(t("githubError", { status: response.status }));
     return response.json();
   }
 
   async function importGithub(username) {
     const note = $("#export-note");
-    note.textContent = "leyendo GitHub…";
+    note.textContent = t("githubReading");
     try {
       const user = await githubJson(`https://api.github.com/users/${encodeURIComponent(username)}`);
       let repos = [];
@@ -508,7 +556,7 @@
       if (gitLink) gitLink.value = `github.com/${user.login}`;
       syncForm();
       render();
-      note.textContent = `importado @${user.login}`;
+      note.textContent = t("githubImported", { user: user.login });
       setTimeout(() => { note.textContent = ""; }, 4000);
     } catch (error) {
       note.textContent = `error: ${error.message}`;
@@ -535,6 +583,11 @@
     syncForm();
     render();
 
+    document.querySelectorAll(".lang").forEach((button) => {
+      button.addEventListener("click", () => applyLanguage(button.dataset.lang));
+    });
+    applyLanguage(loadLang());
+
     $("#gh-fetch").addEventListener("click", () => {
       const value = $("#gh-user").value.trim();
       if (value) importGithub(value);
@@ -546,7 +599,7 @@
       const { files } = buildReadme(state.profile, state.theme, state.enabled);
       downloadBlob("readme-forge.zip", RFZip.makeZip(files));
       const note = $("#export-note");
-      note.textContent = "ZIP generado";
+      note.textContent = t("zipDone");
       setTimeout(() => { note.textContent = ""; }, 3000);
     });
   }

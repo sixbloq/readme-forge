@@ -81,6 +81,22 @@ body {
 
 .topbar-actions { display: flex; align-items: center; gap: 12px; flex: none; }
 
+.langs { display: flex; border: 2px solid var(--paper); }
+.lang {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 7px 9px;
+  background: transparent;
+  color: var(--paper);
+  border: 0;
+  border-right: 2px solid var(--paper);
+  cursor: pointer;
+}
+.lang:last-child { border-right: 0; }
+.lang[aria-pressed="true"] { background: var(--vermilion); color: var(--paper); }
+
 .note { font-size: 11px; opacity: 0.7; letter-spacing: 1px; }
 
 /* ── botones ───────────────────────────────────────────────────── */

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>README FORGE ── README工房</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Crect x='6' y='6' width='52' height='52' fill='%23D8312A'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='36' fill='%23E9E4D8'%3E工%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="assets/styles.css?v=8" />
+  <link rel="stylesheet" href="assets/styles.css?v=9" />
 </head>
 <body>
   <header class="topbar">
@@ -13,182 +13,187 @@
       <span class="seal">工</span>
       <div>
         <h1>README FORGE</h1>
-        <p>README工房 ── generador de perfiles de GitHub</p>
+        <p data-i18n="subtitle">README工房 ── generador de perfiles de GitHub</p>
       </div>
     </div>
     <div class="topbar-actions">
+      <div class="langs" role="group" aria-label="Idioma">
+        <button class="lang" data-lang="es" type="button">ES</button>
+        <button class="lang" data-lang="en" type="button">EN</button>
+        <button class="lang" data-lang="fr" type="button">FR</button>
+      </div>
       <span id="export-note" class="note"></span>
-      <button id="btn-export" class="btn primary" type="button">EXPORTAR .ZIP</button>
+      <button id="btn-export" class="btn primary" type="button" data-i18n="export">EXPORTAR .ZIP</button>
     </div>
   </header>
 
   <main class="layout">
     <aside class="editor">
       <section class="block">
-        <h2><span class="marker"></span>IMPORTAR DE GITHUB</h2>
+        <h2><span class="marker"></span><span data-i18n="importTitle">IMPORTAR DE GITHUB</span></h2>
         <div class="inline">
-          <input id="gh-user" placeholder="usuario, p. ej. sixbloq" spellcheck="false" />
-          <button id="gh-fetch" class="btn" type="button">JALAR</button>
+          <input id="gh-user" data-i18n-ph="importPlaceholder" placeholder="usuario, p. ej. sixbloq" spellcheck="false" />
+          <button id="gh-fetch" class="btn" type="button" data-i18n="importBtn">JALAR</button>
         </div>
-        <p class="hint">Lee repos públicos y lenguajes con la API de GitHub (sin token, límite de 60/h por IP).</p>
+        <p class="hint" data-i18n="importHint">Lee repos públicos y lenguajes con la API de GitHub (sin token, límite de 60/h por IP).</p>
       </section>
 
       <section class="block">
-        <h2><span class="marker"></span>PERFIL</h2>
-        <label>Handle <input data-bind="handle" spellcheck="false" /></label>
-        <label>Foto de perfil
+        <h2><span class="marker"></span><span data-i18n="profileTitle">PERFIL</span></h2>
+        <label><span data-i18n="handle">Handle</span> <input data-bind="handle" spellcheck="false" /></label>
+        <label><span data-i18n="avatar">Foto de perfil</span>
           <input id="avatar-input" type="file" accept="image/png,image/jpeg,image/webp" />
         </label>
         <div class="avatar-row">
           <div id="avatar-preview" class="avatar-preview">sin foto</div>
-          <button id="avatar-clear" class="btn" type="button">QUITAR</button>
+          <button id="avatar-clear" class="btn" type="button" data-i18n="remove">QUITAR</button>
         </div>
-        <label>Nombre <input data-bind="name" /></label>
-        <label>Alias <input data-bind="alias" /></label>
+        <label><span data-i18n="name">Nombre</span> <input data-bind="name" /></label>
+        <label><span data-i18n="alias">Alias</span> <input data-bind="alias" /></label>
         <div class="row">
-          <label>Ciudad <input data-bind="location" /></label>
-          <label>Zona <input data-bind="tz" class="short" /></label>
+          <label><span data-i18n="city">Ciudad</span> <input data-bind="location" /></label>
+          <label><span data-i18n="zone">Zona</span> <input data-bind="tz" class="short" /></label>
         </div>
-        <label>Rol <input data-bind="role" /></label>
-        <label>Enfoque <input data-bind="focus" /></label>
-        <label>Dato curioso <input data-bind="fact" /></label>
-        <label>Ahora <input data-bind="now" /></label>
-        <label>Encargos <input data-bind="askMe" /></label>
+        <label><span data-i18n="role">Rol</span> <input data-bind="role" /></label>
+        <label><span data-i18n="focus">Enfoque</span> <input data-bind="focus" /></label>
+        <label><span data-i18n="fact">Dato curioso</span> <input data-bind="fact" /></label>
+        <label><span data-i18n="now">Ahora</span> <input data-bind="now" /></label>
+        <label><span data-i18n="askMe">Encargos</span> <input data-bind="askMe" /></label>
       </section>
 
       <section class="block">
-        <h2><span class="marker"></span>ESTILO</h2>
+        <h2><span class="marker"></span><span data-i18n="styleTitle">ESTILO</span></h2>
         <div id="themes" class="themes"></div>
         <details class="custom" id="custom-panel">
-          <summary>PERSONALIZAR COLORES</summary>
+          <summary data-i18n="customize">PERSONALIZAR COLORES</summary>
           <div id="custom-colors" class="colors"></div>
           <div class="row">
-            <label>Cabecera
+            <label><span data-i18n="header">Cabecera</span>
               <select id="custom-header">
-                <option value="bar">barra</option>
-                <option value="tab">pestaña</option>
-                <option value="window">ventana</option>
-                <option value="plain">editorial</option>
+                <option value="bar" data-i18n="headerBar">barra</option>
+                <option value="tab" data-i18n="headerTab">pestaña</option>
+                <option value="window" data-i18n="headerWindow">ventana</option>
+                <option value="plain" data-i18n="headerPlain">editorial</option>
               </select>
             </label>
-            <label>Chips
+            <label><span data-i18n="chips">Chips</span>
               <select id="custom-chip">
-                <option value="outline">contorno</option>
-                <option value="solid">sólido</option>
-                <option value="underline">subrayado</option>
+                <option value="outline" data-i18n="chipOutline">contorno</option>
+                <option value="solid" data-i18n="chipSolid">sólido</option>
+                <option value="underline" data-i18n="chipUnderline">subrayado</option>
               </select>
             </label>
           </div>
           <div class="row">
-            <label>Medidor
+            <label><span data-i18n="gauge">Medidor</span>
               <select id="custom-gauge">
-                <option value="blocks">bloques</option>
-                <option value="bar">barra</option>
-                <option value="ascii">ASCII</option>
-                <option value="dots">puntos</option>
+                <option value="blocks" data-i18n="gaugeBlocks">bloques</option>
+                <option value="bar" data-i18n="gaugeBar">barra</option>
+                <option value="ascii" data-i18n="gaugeAscii">ASCII</option>
+                <option value="dots" data-i18n="gaugeDots">puntos</option>
               </select>
             </label>
-            <label>Sello
+            <label><span data-i18n="seal">Sello</span>
               <select id="custom-seal">
-                <option value="square">cuadrado</option>
-                <option value="circle">círculo</option>
+                <option value="square" data-i18n="sealSquare">cuadrado</option>
+                <option value="circle" data-i18n="sealCircle">círculo</option>
               </select>
             </label>
           </div>
           <div class="row">
-            <label>Sobre mí
+            <label><span data-i18n="aboutStyle">Sobre mí</span>
               <select id="custom-about">
-                <option value="rows">filas</option>
-                <option value="poster">póster</option>
-                <option value="terminal">terminal</option>
+                <option value="rows" data-i18n="aboutRows">filas</option>
+                <option value="poster" data-i18n="aboutPoster">póster</option>
+                <option value="terminal" data-i18n="aboutTerminal">terminal</option>
               </select>
             </label>
-            <label>Stack
+            <label><span data-i18n="stackLayout">Stack</span>
               <select id="custom-stack-layout">
-                <option value="chips">chips</option>
-                <option value="columns">columnas</option>
-                <option value="inline">en línea</option>
+                <option value="chips" data-i18n="stackChips">chips</option>
+                <option value="columns" data-i18n="stackColumns">columnas</option>
+                <option value="inline" data-i18n="stackInline">en línea</option>
               </select>
             </label>
           </div>
           <div class="row">
-            <label>Stats
+            <label><span data-i18n="statsLayout">Stats</span>
               <select id="custom-stats">
-                <option value="grid">cuadrícula</option>
-                <option value="hero">destacado</option>
-                <option value="columns">columnas</option>
+                <option value="grid" data-i18n="statsGrid">cuadrícula</option>
+                <option value="hero" data-i18n="statsHero">destacado</option>
+                <option value="columns" data-i18n="statsColumns">columnas</option>
               </select>
             </label>
-            <label>Contacto
+            <label><span data-i18n="contactLayout">Contacto</span>
               <select id="custom-contact">
-                <option value="columns">columnas</option>
-                <option value="list">lista</option>
-                <option value="chips">chips</option>
+                <option value="columns" data-i18n="contactColumns">columnas</option>
+                <option value="list" data-i18n="contactList">lista</option>
+                <option value="chips" data-i18n="contactChips">chips</option>
               </select>
             </label>
           </div>
-          <label>Radio <input id="custom-radius" type="range" min="0" max="16" step="1" /></label>
+          <label><span data-i18n="radius">Radio</span> <input id="custom-radius" type="range" min="0" max="16" step="1" /></label>
         </details>
       </section>
 
       <section class="block">
-        <h2><span class="marker"></span>SECCIONES</h2>
+        <h2><span class="marker"></span><span data-i18n="sectionsTitle">SECCIONES</span></h2>
         <div id="widgets" class="widgets"></div>
       </section>
 
       <section class="block">
-        <h2><span class="marker"></span>STACK</h2>
+        <h2><span class="marker"></span><span data-i18n="stackTitle">STACK</span></h2>
         <textarea id="input-stack" rows="6" spellcheck="false"></textarea>
-        <p class="hint">Una línea por grupo: <code>LENGUAJES: JavaScript, Python, ...</code></p>
+        <p class="hint" data-i18n-html="stackHint">Una línea por grupo: <code>LENGUAJES: JavaScript, Python, ...</code></p>
       </section>
 
       <section class="block">
-        <h2><span class="marker"></span>SKILLS</h2>
+        <h2><span class="marker"></span><span data-i18n="skillsTitle">SKILLS</span></h2>
         <textarea id="input-skills" rows="6" spellcheck="false"></textarea>
-        <p class="hint">Una por línea: <code>Lua: 4</code> (nivel 1–5).</p>
+        <p class="hint" data-i18n-html="skillsHint">Una por línea: <code>Lua: 4</code> (nivel 1–5).</p>
       </section>
 
       <section class="block">
-        <h2><span class="marker"></span>ESTADÍSTICAS</h2>
+        <h2><span class="marker"></span><span data-i18n="statsTitle">ESTADÍSTICAS</span></h2>
         <div class="row">
-          <label>Repos <input id="stat-repos" type="number" min="0" /></label>
-          <label>Stars <input id="stat-stars" type="number" min="0" /></label>
-          <label>Años <input id="stat-years" type="number" min="1" /></label>
+          <label><span data-i18n="repos">Repos</span> <input id="stat-repos" type="number" min="0" /></label>
+          <label><span data-i18n="stars">Stars</span> <input id="stat-stars" type="number" min="0" /></label>
+          <label><span data-i18n="years">Años</span> <input id="stat-years" type="number" min="1" /></label>
         </div>
         <textarea id="input-langs" rows="5" spellcheck="false"></textarea>
-        <p class="hint">Una por línea: <code>PYTHON: 72.1</code> (porcentaje).</p>
+        <p class="hint" data-i18n-html="langsHint">Una por línea: <code>PYTHON: 72.1</code> (porcentaje).</p>
       </section>
 
       <section class="block">
-        <h2><span class="marker"></span>PROYECTOS</h2>
+        <h2><span class="marker"></span><span data-i18n="projectsTitle">PROYECTOS</span></h2>
         <textarea id="input-projects" rows="4" spellcheck="false"></textarea>
-        <p class="hint">Una línea por proyecto: <code>nombre | descripción | tecnología</code></p>
+        <p class="hint" data-i18n-html="projectsHint">Una línea por proyecto: <code>nombre | descripción | tecnología</code></p>
       </section>
 
       <section class="block">
-        <h2><span class="marker"></span>EXPERIENCIA</h2>
+        <h2><span class="marker"></span><span data-i18n="experienceTitle">EXPERIENCIA</span></h2>
         <textarea id="input-experience" rows="4" spellcheck="false"></textarea>
-        <p class="hint">Una línea: <code>rol | lugar | periodo | descripción</code></p>
+        <p class="hint" data-i18n-html="experienceHint">Una línea: <code>rol | lugar | periodo | descripción</code></p>
       </section>
 
       <section class="block">
-        <h2><span class="marker"></span>CERTIFICACIONES</h2>
+        <h2><span class="marker"></span><span data-i18n="certsTitle">CERTIFICACIONES</span></h2>
         <textarea id="input-certs" rows="4" spellcheck="false"></textarea>
-        <p class="hint">Una línea: <code>nombre | emisor | año</code></p>
+        <p class="hint" data-i18n-html="certsHint">Una línea: <code>nombre | emisor | año</code></p>
       </section>
 
       <section class="block">
-        <h2><span class="marker"></span>ENLACES</h2>
+        <h2><span class="marker"></span><span data-i18n="linksTitle">ENLACES</span></h2>
         <textarea id="input-links" rows="6" spellcheck="false"></textarea>
-        <p class="hint">Uno por línea: <code>GITHUB: github.com/sixbloq</code></p>
+        <p class="hint" data-i18n-html="linksHint">Uno por línea: <code>GITHUB: github.com/sixbloq</code></p>
       </section>
     </aside>
 
     <section class="stage">
       <div class="tabs" role="tablist">
-        <button class="tab active" data-tab="cards" type="button">LÁMINAS</button>
-        <button class="tab" data-tab="md" type="button">MARKDOWN</button>
-        <button class="tab" data-tab="files" type="button">ARCHIVOS</button>
+        <button class="tab active" data-tab="cards" type="button" data-i18n="tabCards">LÁMINAS</button>
+        <button class="tab" data-tab="md" type="button" data-i18n="tabMd">MARKDOWN</button>
+        <button class="tab" data-tab="files" type="button" data-i18n="tabFiles">ARCHIVOS</button>
       </div>
       <div id="pane-cards" class="pane cards"></div>
       <pre id="pane-md" class="pane hidden"></pre>
@@ -197,12 +202,13 @@
   </main>
 
   <footer class="footer">
-    <span>6_BLOQ ── README FORGE v0.1</span>
-    <span>17 temas ── colores y estructura personalizables</span>
+    <span>6_BLOQ ── README FORGE v0.2</span>
+    <span data-i18n="footerThemes">17 temas ── colores y estructura personalizables</span>
   </footer>
 
-  <script src="assets/render.js?v=8"></script>
-  <script src="assets/zip.js?v=8"></script>
-  <script src="assets/app.js?v=8"></script>
+  <script src="assets/i18n.js?v=9"></script>
+  <script src="assets/render.js?v=9"></script>
+  <script src="assets/zip.js?v=9"></script>
+  <script src="assets/app.js?v=9"></script>
 </body>
 </html>
