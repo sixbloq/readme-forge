@@ -100,6 +100,9 @@ Vaporwave, bloque de plano técnico en blueprint, franja de obra en
 internetcore, texto vertical en el brutalismo japonés y sello de lacre en
 witchcore.
 
+Cada tema usa además su propia tipografía y densidad de retícula, y todos los
+pares de color de texto cumplen contraste AA (4.5:1) sobre su fondo.
+
 ## Personalización
 
 En la sección ESTILO de la app, el panel **PERSONALIZAR COLORES** permite:
