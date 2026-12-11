@@ -30,6 +30,9 @@ body {
 
 ::selection { background: var(--vermilion); color: var(--paper); }
 
+:focus-visible { outline: 3px solid var(--vermilion); outline-offset: 2px; }
+.topbar :focus-visible { outline-color: var(--paper); }
+
 /* ── barra superior ─────────────────────────────────────────────── */
 .topbar {
   display: flex;
