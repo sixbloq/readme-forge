@@ -78,6 +78,7 @@ Cada widget se genera para el tema activo con un único motor SVG
 | `furry` | ファーリー | naranja cálido y crema |
 | `witchcore` | ウィッチコア | pergamino, marrón y oro |
 | `internetcore` | インターネットコア | gris web, azul enlace y verde |
+| `neumorphism` | ニューモーフィズム | gris azulado suave con relieves |
 
 Cada tema no solo cambia la paleta: también la composición. Las variantes del
 motor son `header` (`bar` · `tab` · `window` · `plain`), `chip` (`outline` ·
